@@ -1001,9 +1001,13 @@ function coverAgain(){
  if(onCover||cur)return
  stop();hideHint();drag.clear();start=null
  onCover=true;previewMode(n)
- stage.inert=true;front.hidden=false;front.inert=false;front.scrollTop=0
- (front.getAnimations?front.getAnimations({subtree:true}):[]).forEach(v=>v.cancel())
- if(!reduced)front.animate([{opacity:0},{opacity:1}],{duration:310})
+ stage.inert=true;front.hidden=false;front.inert=false;front.scrollTop=0;
+ pending=null;
+ if(front.getAnimations){
+   for(const animation of front.getAnimations({subtree:true})) animation.cancel()
+ }
+
+ if(!reduced&&front.animate)front.animate([{opacity:0},{opacity:1}],{duration:310})
  $('enter').focus({preventScroll:true})
 }
 function dismissLabels(){
