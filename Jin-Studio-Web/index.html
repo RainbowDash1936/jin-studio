@@ -1,0 +1,225 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>金城昊作品集 · 产品设计与摄影 | JIN’S STUDIO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;--ink:#202522;--paper:#fffff6d9;--line:#38322133;--accent:#b14022;--sky:#f5ecdc;color:var(--ink);font:16px/1.55 Arial,"Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 44% 37%,#fffefa 0%,var(--sky) 72%,#dfd7c8 125%);height:100vh;height:100dvh}
+body.night{--ink:#fff9ec;--paper:#152032ee;--line:#fff4;--accent:#ff9774;background:radial-gradient(ellipse at 44% 44%,#273c52,#101a28 60%,#070d15)}
+button{background:none;border:0;color:inherit;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap;padding:9px 13px;border-radius:40px;transition:color .2s,background .2s}button:hover{color:var(--accent)}button.on{background:var(--ink);color:var(--paper)}[hidden]{display:none!important}
+#world{display:block;width:100%;height:100%;cursor:grab;outline:0;touch-action:none}
+header,footer,nav,.bar,.row{display:flex;align-items:center}header,footer{position:fixed;left:3.3%;right:3.3%;justify-content:space-between;pointer-events:none}header{top:4%}footer{bottom:4%;align-items:flex-end}nav,.bar,header button,footer button{pointer-events:auto}.id{text-align:left;font-size:21px;font-weight:800;line-height:1.1;letter-spacing:-.8px;padding:0}.id small{font-weight:400;margin-top:7px;font-size:12px;letter-spacing:2px;display:block}.id b{color:var(--accent)}nav{gap:6px}.bar{background:var(--paper);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:35px;padding:4px}.bar button{padding:7px 14px}
+#state{display:none}#mood{color:var(--paper);background:var(--ink);padding:10px 22px;margin-left:10px}#season{justify-content:space-between}#season button{min-width:43px}
+#controls{display:grid;justify-items:end;gap:12px}h1{font:500 clamp(45px,4.9vw,86px)/1.2 Georgia,"Noto Serif CJK SC",SimSun,serif;margin:4px 0 0;letter-spacing:.08em}#en,.eyebrow{letter-spacing:.18em;font:bold 12px Arial;color:var(--accent)}
+.help{position:fixed;bottom:4.8%;left:50%;transform:translateX(-50%);font-size:13px;letter-spacing:.04em;pointer-events:none;white-space:nowrap}.mob{display:none}#hint{background:#161c1cf0;color:#fff7ed;position:fixed;transform:translate(-50%,-100%);padding:7px 13px;font-size:14px;border-radius:4px;pointer-events:none}#tools{position:fixed;right:3.3%;top:50%;transform:translateY(-50%);display:grid;gap:2px}#tools button{font-size:21px;padding:3px;width:38px;height:38px}#tools button:hover{background:var(--line)}#fan{position:fixed;left:0;top:0;pointer-events:none}#fan i{display:block;position:absolute;width:3px;height:37px;background:linear-gradient(#fff,#fff1);transform-origin:top;animation:wind 1.7s alternate infinite ease-in-out}#fan i+i{left:-16px;animation-delay:-.7s}@keyframes wind{from{transform:rotate(-9deg)}to{transform:rotate(-35deg)}}
+#dialog{position:fixed;inset:0;display:flex;justify-content:flex-end;background:#1115}
+article{padding:3vh 3vw;background:#faf9f3;color:#21231e;width:min(60%,940px);height:100%;display:flex;flex-direction:column;box-shadow:-8px 0 36px #1112;animation:slide .38s ease-out}#dialog.dark article{background:#141516;color:white}
+@keyframes slide{from{transform:translateX(15%);opacity:.1}}
+.row{justify-content:space-between;gap:10px}.row b{font-size:14px;letter-spacing:.05em}.row button{border:1px solid #89898980}#gallery{display:flex;flex-direction:column;flex:1;min-height:0;margin-top:2vh}#view{flex:1;min-height:0;overflow:auto;display:grid;grid-template-rows:minmax(0,1fr);align-items:start}#image{display:block;width:100%;height:100%;object-fit:contain;min-height:0;cursor:zoom-in}#image.large{height:auto;min-width:140%;cursor:zoom-out;max-height:none}
+#detail{text-align:center;margin:1vh auto;font-size:14px}#page{font:14px monospace}.develop{animation:dev 1.7s ease-out}@keyframes dev{from{filter:brightness(4) contrast(.02) grayscale(1)}to{filter:none}}
+#intro{margin:auto;max-width:490px;overflow:auto;padding:30px 0}#intro p{line-height:2;margin:25px 0}#intro button{border:1px solid #999}
+@media(max-width:1000px){.help{bottom:1%}footer{bottom:6%}.bar button{padding:6px 10px}}@media(max-width:740px){.id{font-size:17px}.id small{letter-spacing:1px}header{top:21px}nav{gap:0}nav button{font-size:13px;padding:8px}#mood{margin:0 0 0 4px;padding:8px 12px}article{width:100%;padding:23px 5vw}#tools{top:auto;bottom:18%;display:flex;transform:none}footer{bottom:7%}.help{font-size:12px;bottom:2%}.desk{display:none}.mob{display:block}#controls{gap:6px}.bar button{font-size:13px}#en{letter-spacing:.07em;font-size:10px}h1{font-size:35px}#season button{min-width:36px}#tools button{width:32px;height:32px}#intro{font-size:16px}}@media(max-height:540px){.help,#en,h1{display:none}#tools{top:43%;bottom:auto;display:grid}#controls{gap:2px}footer{bottom:2%}header{top:3%}.bar{padding:1px}.bar button{padding:4px 9px}}
+#edge,#marks,#fade{position:fixed;inset:0;pointer-events:none;width:100%;height:100%}#edge{filter:drop-shadow(0 0 2px #bd541a) drop-shadow(0 0 5px #fc87368c)}#marks i{display:block;position:absolute;width:7px;height:7px;background:#ff6030;box-shadow:0 0 0 1.5px white,0 2px 6px #0007;border-radius:100%;transform:translate(-50%,-50%)}#marks i:after{position:absolute;inset:-6px;content:'';border:1px solid white;border-radius:100%;animation:ping 3s ease-out infinite}#marks i:nth-child(even):after{animation-delay:-1.4s}@keyframes ping{0%,20%{transform:scale(.52);opacity:.94}74%,100%{transform:scale(1.22);opacity:0}}#edge:not([hidden])~#marks{opacity:0}#marks{transition:opacity .16s}#hint{background:#201f1bfa;letter-spacing:.035em;box-shadow:0 4px 16px #0002;border-radius:24px}#hint:before{content:'↗';color:#ff9168;margin-right:8px}#mark{color:var(--accent)}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media(max-width:740px){#controls .bar button{padding:6px 9px}#walls{display:none}}@media(max-width:360px){#controls .bar button{padding:6px}#en{display:none}}#cover{--hot:#bc4724;--shade:#675f53;--rule:#30241939;--paper2:#f6edde;--ink2:#24231e;--inset:clamp(36px,5.6vw,136px);position:fixed;inset:0;z-index:3;overflow:hidden auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(84px,12vh,135px) 1fr auto;padding:0 var(--inset);background:var(--paper2);color:var(--ink2);transition:background-color .65s,color .5s;isolation:isolate}
+#cover.dim{--hot:#ff855f;--shade:#bfc2ca;--rule:#eae5db36;--paper2:#0c141f;--ink2:#f8f2e7}
+#cover button{border-radius:0;padding:0;color:inherit}
+#cover button svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;height:19px;width:19px;flex-shrink:0}
+#cover button:focus-visible,#marks button:focus-visible{outline:2px solid var(--hot,#c0542e);outline-offset:5px}
+.cTop,.cLogo,.cNav,.modes,.cAbout,.edition,.enter,.jump{display:flex;align-items:center}
+.cTop,.hero,.cIndex{min-width:0}
+.cTop{justify-content:space-between;position:relative;z-index:1}
+.cLogo{font:bold 18px Arial;letter-spacing:-.75px}.cLogo svg{margin-right:11px}
+.cLogo span,.bookTitle span{color:var(--hot)}
+.cNav{gap:34px}
+#cover .cAbout{font-size:14px;gap:7px}
+#cover .cAbout svg{width:13px;height:13px}
+#cover .cAbout:hover,.jump:hover .jBody>span{color:var(--hot)}
+.modes{padding:3px;border:1px solid var(--rule);border-radius:40px;gap:2px}
+#cover .modes button{width:35px;height:35px;border-radius:50%;display:grid;place-items:center}
+#cover .modes button[aria-pressed=true]{color:var(--paper2);background:var(--ink2)}
+#cover .modes button[aria-pressed=false]:hover{color:var(--hot)}
+.hero{min-height:430px;position:relative;display:flex;align-items:center}
+.cCopy{position:relative;z-index:1;padding:32px 0 40px;pointer-events:none}
+.edition{font:500 clamp(11px,.86vw,15px)/1.4 "Courier New",monospace;letter-spacing:.125em;gap:15px}
+.edition b{width:46px;height:1px;background:currentColor}
+#cover h1{margin:clamp(16px,2.3vh,34px) 0 0;display:block}
+.bookTitle{display:block;font:normal min(8.6vw,15vh)/.99 "Times New Roman","Liberation Serif",serif;letter-spacing:-.068em;margin-left:-.032em}
+.cnTitle{display:block;font:600 clamp(26px,2.25vw,46px)/1.32 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.125em;margin:clamp(10px,1.6vh,23px) 0 0}
+.cCopy p{margin:clamp(16px,2.9vh,38px) 0 clamp(24px,4vh,58px);font-size:clamp(14px,1.09vw,20px);line-height:1.94;color:var(--shade);letter-spacing:.053em}
+#cover .enter{pointer-events:auto;background:var(--ink2);color:var(--paper2);font-weight:500;font-size:clamp(14px,1.12vw,21px);padding:0 25px 0 28px;height:clamp(51px,6.5vh,70px);gap:32px;border-radius:60px;letter-spacing:.04em;transition:background .3s,transform .3s}
+#cover .enter:hover{background:var(--hot);transform:translateY(-2px)}
+#cover .enter svg{height:22px;width:22px;transition:transform .27s}
+#cover .enter:hover svg{transform:translateX(4px)}
+#cover .plate{position:absolute;left:69.3%;top:49.5%;width:min(69.5vw,111vh);aspect-ratio:16/9;transform:translate(-50%,-50%);display:block;outline:0;overflow:visible}
+.plate img{width:100%;height:100%;display:block;position:absolute;inset:0;object-fit:contain;pointer-events:none;user-select:none;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 87%,transparent 98%),linear-gradient(transparent,#000 7%,#000 94%,transparent),radial-gradient(ellipse 57% 59% at 51% 52%,#000 70%,transparent 100%);mask-composite:intersect;transition:opacity .65s,transform .85s cubic-bezier(.2,.6,.3,1)}
+#studioNight,.dim #studioDay{opacity:0}.dim #studioNight{opacity:1}
+.plate:hover img{transform:scale(1.019)}
+.cIndex{display:grid;grid-template-columns:.48fr 1.15fr 1fr;align-items:center;border-top:1px solid var(--rule);padding:clamp(20px,3.45vh,53px) 0 clamp(27px,4.6vh,64px);position:relative}
+.indexHeading{font-size:15px;letter-spacing:.11em;font-weight:600}
+.indexHeading span{display:block;letter-spacing:.14em;font:11px monospace;margin-top:7px;color:var(--shade)}
+#cover .jump{min-width:0;gap:clamp(14px,1.6vw,40px);text-align:left}
+#cover .jump:first-of-type{padding-right:3.5vw}
+#cover .jump:last-child{border-left:1px solid var(--rule);padding-left:3.5vw}
+.swatch{height:clamp(56px,5.25vw,100px);aspect-ratio:1.45;display:block;overflow:hidden;border-radius:3px;background:#efeee8;flex:none}
+.swatch img{display:block;object-fit:cover;width:100%;height:100%;transition:transform .5s}
+.jump:hover .swatch img{transform:scale(1.09)}
+.swatch.product{position:relative;background:#f3f3ef}
+.swatch.product img,.jump:hover .product img{position:absolute;left:50%;top:50%;width:144%;height:auto;clip-path:inset(16.4% 39.4% 51% 7%);transform:translate(-34%,-31%);transform-origin:34% 31%}
+.jump:hover .product img{transform:translate(-34%,-31%) scale(1.08)}
+.jBody{display:grid;gap:5px;min-width:0}.jBody>span{font-size:clamp(17px,1.4vw,27px);font-weight:500;letter-spacing:.055em}
+.jBody small{font-size:clamp(12px,.92vw,16px);color:var(--shade);letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis}
+#cover .jump svg{margin-left:auto;width:21px;height:21px;transition:transform .24s}
+#cover .jump:hover svg{color:var(--hot);transform:translate(3px,-3px)}
+#dialog{z-index:6}#dialog[data-cover]{backdrop-filter:blur(9px);background:#18161173}
+#dialog[data-cover] article{width:min(74%,1140px)}
+#dialog .row b{white-space:normal}
+#room .id small{letter-spacing:1px}
+#room .id:hover small{text-decoration:underline;text-underline-offset:4px}
+#marks button{position:absolute;left:50%;transform:translateX(-50%);bottom:20px;pointer-events:auto;display:flex;gap:9px;align-items:center;background:#24211df2;color:#fff9ef;box-shadow:0 3px 14px #35200d26;font:13px/1.25 Arial,"Microsoft YaHei",sans-serif;padding:9px 14px;letter-spacing:.04em}
+#marks button:after{content:'';position:absolute;height:14px;width:1px;top:100%;background:#f68c59;left:50%}
+#marks button:hover{background:#ad4323}
+#marks button span{font:14px/1 Arial;color:#f5a478}
+#edge:not([hidden])~#marks:has(button:not([hidden])){opacity:1}
+#edge:not([hidden])~#marks i:not(:has(button:not([hidden]))){opacity:0}
+#room #marks i{font-style:normal}
+@media(max-width:1050px){#cover{--inset:4vw}.cIndex{grid-template-columns:.36fr 1fr 1fr}.jBody small{font-size:11px}.swatch{height:49px}#cover .jump{gap:12px}#cover .jump:first-of-type{padding-right:2.5vw}#cover .jump:last-child{padding-left:2.5vw}.cCopy p{letter-spacing:0}.cLogo{font-size:16px}.hero{min-height:385px}}
+@media(max-width:820px) and (orientation:portrait),(max-width:675px) {
+ #cover{--inset:6vw;grid-template-rows:72px 1fr auto}.cLogo{font-size:15px}.cLogo svg{width:23px;margin-right:7px}.cNav{gap:14px}#cover .cAbout{font-size:13px;gap:3px}#cover .modes button{width:28px;height:28px}#cover .modes button svg{width:16px;height:16px}
+ .hero{min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:center;text-align:center}
+ .cCopy{display:contents}.edition{justify-content:center;order:0;font-size:10px;margin-top:18px}
+ #cover h1{order:1;margin:10px 0 0}.bookTitle{font-size:min(18vw,9.7vh)}.cnTitle{font-size:clamp(21px,5.3vw,32px);margin-top:9px}
+ .cCopy p{order:2;font-size:13px;line-height:1.62;margin:11px 0 0}
+ #cover .plate{position:relative;left:auto;top:auto;transform:none;order:3;align-self:center;width:min(110vw,62vh);margin:1vh 0 0;flex:none}
+ #cover .enter{order:4;align-self:center;min-height:46px;height:46px;gap:23px;margin:1vh 0 3vh}
+ .cIndex{grid-template-columns:1fr 1fr;padding:22px 0 32px;gap:0}
+ .indexHeading{grid-column:1/-1;display:flex;align-items:center;gap:9px;font-size:12px;color:var(--shade);margin-bottom:13px;font-weight:400}
+ .indexHeading span{margin:0;font-size:10px}.jBody small{display:none}.jBody>span{font-size:clamp(13px,3.7vw,19px);letter-spacing:0}
+ #cover .jump{gap:9px}.swatch{height:clamp(34px,9.4vw,65px);aspect-ratio:1.25}
+ #cover .jump svg{width:15px;height:15px}
+ #cover .jump:first-of-type{padding-right:4.4vw}#cover .jump:last-child{padding-left:4.4vw}
+ #dialog[data-cover] article{width:100%}
+}
+@media(max-width:380px){.cNav{gap:9px}#cover .jump{gap:7px}.swatch{aspect-ratio:1}.cLogo{font-size:13px}}
+@media(max-height:610px) and (min-width:676px){#cover{grid-template-rows:61px 1fr auto;--inset:4vw}.cCopy{padding:10px 0}.hero{min-height:240px}.cIndex{padding:13px 0 18px}.cCopy p{font-size:12px;line-height:1.6;margin:9px 0 16px}.cnTitle{font-size:21px;margin-top:5px}.bookTitle{font-size:13vh}#cover h1{margin-top:8px}#cover .enter{height:40px;font-size:13px}.jBody small{display:none}.swatch{height:42px}.jBody>span{font-size:15px}#cover .plate{width:min(66vw,109vh)}}
+@media(max-width:740px){#marks button{font-size:12px;padding:8px 11px;gap:4px}#dialog[data-cover] article{width:100%}#exit{font-size:12px;padding:8px 10px}.row b{font-size:12px}#room .id small{font-size:10px;letter-spacing:0}#room .id{font-size:15px}#room nav button{padding:8px 6px}#room #mood{padding:8px 10px}#dialog article{min-width:100%}}
+@media(max-height:750px) and (orientation:portrait){#cover{grid-template-rows:60px 1fr auto}.edition{margin-top:4px}.cIndex{padding:14px 0 18px}#cover .plate{width:min(105vw,56vh)}.cCopy p{margin:7px 0 0;font-size:12px}.cnTitle{margin-top:6px}#cover .enter{margin:1vh 0 2vh}}
+@media(max-width:355px){#cover{--inset:4vw}.modes{padding:2px}#cover .cAbout svg{display:none}.cLogo svg{width:20px;margin-right:4px}#cover .modes button{width:25px;height:25px}}
+@media(max-width:740px) and (min-height:541px){#tools{bottom:calc(7% + 99px)}}
+</style>
+<body>
+<main id="cover" aria-label="作品集封面">
+ <div class="cTop">
+  <div class="cLogo"><svg width="31" height="34" viewBox="0 0 34 36" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M2 26V9l15-7 15 7v17l-15 8zM17 2v17l15 7M17 19 2 26"/><path d="M7 13l6-3v8l-6 3z" stroke="none" fill="var(--hot)"/></svg>JIN’S STUDIO<span>.</span></div>
+  <div class="cNav"><button onclick="openWork('about')" class="cAbout">关于我 <svg viewBox="0 0 16 16"><path d="M3 13 13 3H4m9 0v9"/></svg></button>
+  <div class="modes" role="group" aria-label="封面和工作室的昼夜模式">
+   <button id="sunny" aria-pressed="true" title="白天 · 造物" aria-label="白天" onclick="previewMode(0)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2v2M12 20v2M2 12h2m16 0h2M5 5l1.45 1.45m11.1 11.1L19 19M19 5l-1.45 1.45m-11.1 11.1L5 19"/></svg></button>
+   <button id="midnight" aria-pressed="false" title="夜晚 · 显影" aria-label="黑夜" onclick="previewMode(1)"><svg viewBox="0 0 24 24"><path d="M20.9 14.2A9 9 0 0 1 9.8 3a9.1 9.1 0 1 0 11.1 11.2Z"/></svg></button>
+  </div></div>
+ </div>
+ <div class="hero">
+  <div class="cCopy">
+   <div class="edition">SELECTED WORKS <b></b> 2026</div>
+   <h1><span class="bookTitle" lang="en">Portfolio<span>.</span></span><span class="cnTitle">金城昊作品集</span></h1>
+   <p>白天，在工作室做产品设计。<br>入夜，在暗房里看我的摄影作品。</p>
+   <button class="enter" id="enter" onclick="enterRoom()"><span aria-live="polite" id="entryname">进入 3D 工作室</span><svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button><div id="notice" hidden style="margin-top:12px;font-size:13px">3D 加载遇到问题，可先浏览下方作品，或 <a style="color:inherit" href="?cpu=1">切换兼容模式</a>。</div>
+  </div>
+  <button class="plate" aria-label="进入三维房间" onclick="enterRoom()" tabindex="-1">
+    <img id="studioDay" alt="秋日工作室里的打印机、喷涂箱和工作台" src="day.jpg">
+    <img id="studioNight" alt="秋夜暗房里的放大机和晾晒的照片" src="night.jpg">
+  </button>
+ </div>
+ <div class="cIndex">
+   <div class="indexHeading">作品直达 <span>INDEX</span></div>
+   <button class="jump" onclick="openWork('design')"><span class="swatch product"><img id="dThumb" src="pages0.jpg" alt=""></span><span class="jBody"><span>产品设计</span><small>家庭厨余堆肥机 · 从试配到组装</small></span><svg viewBox="0 0 24 24"><path d="M4 20 20 4H6m14 0v14"/></svg></button>
+   <button class="jump" onclick="openWork('photo')"><span class="swatch"><img id="pThumb" src="photos0.jpg" alt=""></span><span class="jBody"><span>摄影选集</span><small>舞台内外与街头日常 · 5 幅</small></span><svg viewBox="0 0 24 24"><path d="M4 20 20 4H6m14 0v14"/></svg></button>
+ </div>
+</main>
+
+<div id="room" inert>
+<canvas id=world tabindex=0 aria-label="交互式三维工作室"></canvas><canvas id=fx style="position:fixed;left:0;top:0;pointer-events:none"></canvas><canvas id=fade hidden></canvas><canvas id=edge hidden></canvas><div id=marks></div><div id=fan style="display:none" hidden><i></i><i></i></div>
+<header><button class=id title="返回作品集封面" onclick="coverAgain()">JIN’S STUDIO<b>.</b><small>← 返回作品集封面</small></button><nav><button onclick="openWork('design')">设计</button><button onclick="openWork('photo')">摄影</button><button onclick="openWork('about')">关于我</button><button id=mood onclick="changeLight()">黑夜</button></nav></header>
+<div class=bar id=tools><button title="放大" onclick="wheel(1.3)">＋</button><button title="缩小" onclick="wheel(1/1.3)">−</button><button title="恢复初始视角" onclick="reset()">⟲</button></div>
+<footer><div><div id=en></div><h1 id=mode></h1><span id=state></span></div><div id=controls><div class=bar><button id=mark onclick="toggleMarks()">隐藏提示</button><button id=walls onclick="rotateWalls()">自动隐墙</button><button onclick="reset()">视角复位</button></div><div class=bar id=season><button onclick="seasonPick(0)">春</button><button onclick="seasonPick(1)">夏</button><button onclick="seasonPick(2)">秋</button><button onclick="seasonPick(3)">冬</button></div></div></footer>
+<div class=help><span class=desk>拖动旋转　 /　 滚轮缩放　 /　 右键平移　 /　 悬停查看互动</span><span class=mob>拖动旋转　·　双指缩放　·　轻点物件</span></div>
+<div id=hint hidden></div>
+</div>
+<div id=dialog role="dialog" aria-modal="true" aria-labelledby="caption" hidden onclick="if(event.target===this)quit()"><article><div class=row><b id=caption></b><button id=exit onclick="quit()">返回房间 ×</button></div>
+<div id=gallery><div id=view><img id=image onclick="this.classList.toggle('large')"></div><div id=detail></div><div class=row><button onclick="next(-1)">上一页</button><span id=page></span><button onclick="next(1)">下一页</button></div></div>
+<div id=intro><div class=eyebrow>PRODUCT DESIGN & PHOTOGRAPHY</div><h1>金城昊</h1><p id="aboutText" style="white-space:pre-line;overflow-wrap:anywhere"></p><p id="address"></p><button onclick="openWork('design')">产品设计</button>　<button onclick="openWork('photo')">摄影作品</button></div></article></div>
+<div id=error hidden style="position:fixed;top:35%;left:10%;right:10%;text-align:center">浏览器未能启动 WebGL，请用开启硬件加速的 Chrome 或 Edge 打开。<br><button onclick="openWork('design')">查看设计</button><button onclick="openWork('photo')">查看摄影</button></div>
+<!-- The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ -->
+<noscript>请启用 JavaScript 后刷新，以使用交互功能。</noscript><script>var profileV4={"name": "金城昊", "year": "2026", "intro": "白天，在工作室做产品设计。\n入夜，在暗房里看我的摄影作品。", "bio": "我是产品设计专业的大四学生，正在寻找毕业实习机会。\n\n我喜欢把想法做成拿得起来的东西。从建模、3D 打印到给样件喷涂，每一次试装都会让我重新考虑结构、比例和手感。\n\n从大一开始，我也常带着相机出门。工作室里的一张桌子用来做模型，入夜后，它就成了看照片的地方。", "contact": "", "season": 2, "mode": 0, "design": "家庭厨余堆肥机 · 从试配到组装", "photo": "舞台内外与街头日常", "photos": [{"src": "photos0.jpg", "title": "台下"}, {"src": "photos1.jpg", "title": "帷幕之外"}, {"src": "photos2.jpg", "title": "观众席"}, {"src": "photos3.jpg", "title": "帘下"}, {"src": "photos4.jpg", "title": "街角"}], "pages": [{"src": "pages0.jpg", "title": "展示样机方案"}, {"src": "pages1.jpg", "title": "零件试配"}, {"src": "pages2.jpg", "title": "五金清单"}, {"src": "pages3.jpg", "title": "装配过程 I"}, {"src": "pages4.jpg", "title": "装配过程 II"}, {"src": "pages5.jpg", "title": "装配过程 III"}, {"src": "pages6.jpg", "title": "装配过程 IV"}, {"src": "pages7.jpg", "title": "定位纸样"}, {"src": "pages8.jpg", "title": "打印分盘"}]};
+(function(){
+var q=function(id){return document.getElementById(id)},cover=q('cover'),dialog=q('dialog'),mode=0,idx=0,section='',loading=false,original,failed=false;
+function state(t){q('entryname').textContent=t}
+function label(){state(mode?'进入 3D 暗房':'进入 3D 工作室')}
+window.previewMode=function(i){
+ mode=i;cover.classList.toggle('dim',!!i);q('sunny').setAttribute('aria-pressed',!i);q('midnight').setAttribute('aria-pressed',!!i);if(!loading)label()
+}
+function paint(){
+ var photo=section==='photo',about=section==='about',list=photo?profileV4.photos:profileV4.pages
+ q('intro').hidden=!about;q('gallery').hidden=about;dialog.classList.toggle('dark',photo)
+ q('caption').textContent=about?profileV4.name+' / ABOUT':photo?profileV4.photo:profileV4.design
+ if(about)return
+ idx=(idx+list.length)%list.length
+ q('image').className='';q('image').src=list[idx].src;q('image').alt=list[idx].title
+ q('detail').textContent=list[idx].title;q('page').textContent=(idx+1)+' / '+list.length;q('view').scrollTop=0
+}
+window.openWork=function(key){
+ if(!section)original=document.activeElement
+ section=key;idx=0;cover.inert=true;dialog.hidden=false;dialog.setAttribute('data-cover','')
+ q('exit').textContent='返回封面 ×';paint();q('exit').focus()
+}
+window.next=function(n){idx+=n;paint()}
+window.quit=function(){section='';dialog.hidden=true;cover.inert=false;if(original)original.focus()}
+function keys(e){
+ if(!section)return
+ if(e.key==='Escape')window.quit()
+ else if(e.key==='ArrowLeft')window.next(-1)
+ else if(e.key==='ArrowRight')window.next(1)
+}
+window.addEventListener('keydown',keys)
+q('aboutText').textContent=profileV4.bio;q('address').textContent=profileV4.contact
+function error(err){
+ console.error(err);loading=false;failed=true;state('重试 3D 工作室')
+ q('notice').hidden=false
+}
+function run(){
+ if(section){loading=false;label();return}
+ state('正在布置工作室…')
+ setTimeout(function(){
+ if(section){loading=false;label();return}
+ try{
+ var api=window.buildStudio(profileV4,mode)
+ window.removeEventListener('keydown',keys)
+ Object.assign(window,api);api.enterRoom()
+ }catch(err){error(err)}
+ },60)
+}
+window.enterRoom=function(){
+ if(loading)return
+ if(failed){location.href=location.pathname+'?cpu=1&retry='+Date.now();return}
+ loading=true;state('正在加载 3D…')
+ var script=document.createElement('script')
+ script.src='./studio.js';script.onload=function(){if(window.buildStudio)run();else error('3D 脚本不完整')};script.onerror=function(){error('3D 文件下载失败')}
+ document.head.appendChild(script)
+ setTimeout(function(){if(loading&&!window.buildStudio){state('仍在加载，可先看作品');q('notice').hidden=false}},15000)
+}
+})();
+</script></html>
