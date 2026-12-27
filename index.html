@@ -100,6 +100,272 @@ article{padding:3vh 3vw;background:#faf9f3;color:#21231e;width:min(60%,940px);he
 @media(max-height:750px) and (orientation:portrait){#cover{grid-template-rows:60px 1fr auto}.edition{margin-top:4px}.cIndex{padding:14px 0 18px}#cover .plate{width:min(105vw,56vh)}.cCopy p{margin:7px 0 0;font-size:12px}.cnTitle{margin-top:6px}#cover .enter{margin:1vh 0 2vh}}
 @media(max-width:355px){#cover{--inset:4vw}.modes{padding:2px}#cover .cAbout svg{display:none}.cLogo svg{width:20px;margin-right:4px}#cover .modes button{width:25px;height:25px}}
 @media(max-width:740px) and (min-height:541px){#tools{bottom:calc(7% + 99px)}}
+#dialog.press{background:#f4f1ea;backdrop-filter:none}
+#dialog.press article{width:100%;padding:0;background:transparent;box-shadow:none;animation:none}
+#dialog.press article>.row{width:min(94%,960px);margin:auto;min-height:45px;color:#241f18;border-bottom:1px solid #26231d;flex:none}
+#dialog.press .row b,#dialog.press #exit{font:700 12px/1.3 'Courier New',monospace;letter-spacing:.06em}
+#dialog.press #exit{padding:10px 0 10px 15px;border:0;border-radius:0}
+#dialog.press #exit:hover{color:#983616}
+#dialog.press #intro{padding:0 0 28px;margin:0;width:100%;max-width:none;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#dialog.press,.paperProof{--pg:#f4f1ea;--bk:#201f1d;--rd:#b64020;background-color:var(--pg);background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 165 165' width='165' height='165' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.17' d='M0 0h165v165H0z'/%3E%3C/svg%3E");background-blend-mode:multiply}
+.gazette{container-type:inline-size;color:var(--bk);width:min(94%,960px);margin:auto;--serif:Georgia,'Times New Roman','Songti SC','Noto Serif CJK SC','Source Han Serif SC',SimSun,serif;--mono:'Courier New',monospace;font:16px/1.55 var(--serif);overflow-wrap:anywhere}
+.gazette *{box-sizing:border-box}
+.gazette :is(.special,.brand,.byline,.sketch>div,.endline,.running,.letter){display:flex;align-items:center;justify-content:space-between;gap:1.4cqw}
+.gazette .special{font:700 italic clamp(11px,1.4cqw,15px)/1.1 var(--serif);letter-spacing:.1em;padding:1.8cqw 0 .65cqw}
+.gazette .special:before,.gazette .special:after{content:'';height:1px;flex:1;background:currentColor}
+.gazette .folio{display:grid;grid-template-columns:1fr 2.8fr 1fr;align-items:center;gap:1.5cqw;font:800 clamp(11px,1.95cqw,20px)/1.1 var(--serif);border-bottom:clamp(4px,.72cqw,8px) double;padding:.65cqw 0 1.45cqw}
+.gazette .folio>span:last-child{text-align:right}
+.gazette .brand{justify-content:center;font:900 3.3cqw Arial;gap:1.8cqw}
+.gazette .journal{display:block;width:79%;overflow:visible}
+.gazette .lead{display:grid;grid-template-columns:24fr 76fr;gap:2cqw;margin:2cqw 0 1.4cqw}
+.gazette .report{display:flex;flex-direction:column;gap:1.7cqw;min-width:0;border-right:1px solid;padding-right:1.9cqw}
+.gazette .signature{text-align:center;background:var(--bk);color:var(--pg);padding:1.2cqw .5cqw 1.45cqw}
+.gazette .signature h1{font:900 3.65cqw/1.25 var(--serif);letter-spacing:.14em;display:block;margin:0 0 .45cqw;padding-left:.14em}
+.gazette .signature div{font:700 1.37cqw/1.15 Arial,sans-serif;letter-spacing:.15em}
+.gazette #aboutText{font:500 clamp(13px,1.69cqw,17px)/1.68 var(--serif);white-space:pre-line;text-align:justify}
+.gazette #aboutText:first-letter{font:900 2.65em/1.08 var(--serif);float:left;margin:0 .12em -.05em 0}
+.gazette .sketch{border-top:1px solid;padding-top:1cqw;margin-top:auto}
+.gazette .sketch svg{width:100%;display:block}
+.gazette .sketch>div,.gazette .byline,.gazette .endline,.gazette .notes small{font:700 clamp(10px,1.25cqw,13px)/1.4 var(--mono);letter-spacing:.03em}
+.gazette .sketch>div{margin-top:.75cqw}
+.gazette .story{min-width:0;display:flex;flex-direction:column}
+.gazette h2{display:block;padding:0 0 1.55cqw;margin:0 0 1.75cqw;border-bottom:clamp(4px,.75cqw,8px) double}
+.gazette h2 svg{width:100%;display:block;overflow:visible}
+.gazette h2 text{fill:currentColor;font-family:"Times New Roman",Georgia,'Noto Serif CJK SC',SimSun,serif;letter-spacing:-.025em}
+.gazette .photoBox{position:relative;flex:auto;aspect-ratio:1.48;width:100%;max-height:65cqw}
+.gazette .printpic,.gazette .darkslide,.gazette .photoBox img,.gazette .darkslide input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.gazette img{display:block;object-fit:cover}
+.gazette .printpic{background:var(--pg);overflow:hidden}
+.gazette .printpic img,.gazette .notes img{filter:grayscale(1) contrast(1.1);mix-blend-mode:multiply}
+.gazette .printpic:after{content:"";position:absolute;inset:0;background:radial-gradient(#2f26216b .5px,transparent 1px) 0 0/3px 3px;opacity:.47}
+.gazette .natural img{filter:none;mix-blend-mode:normal}
+.gazette .natural:after{display:none}
+.gazette .darkslide{overflow:hidden;--pos:52%;background:var(--bk)}
+.gazette .darkslide [data-day]{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.gazette .handle{position:absolute;top:0;height:100%;width:2px;background:white;left:var(--pos);box-shadow:0 0 5px #0004}
+.gazette .handle span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:white;color:#222;font:22px/40px Arial;width:40px;text-align:center;border-radius:50%}
+.gazette .darkslide input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+.gazette .darkslide:focus-within .handle span{outline:3px solid var(--rd)}
+.gazette .byline{margin-top:.65cqw}
+#intro .gazette button,.gazette button{border:0;background:none;white-space:normal;cursor:pointer;border-radius:0;color:inherit;padding:0;font:inherit;text-align:left;overflow-wrap:anywhere}
+#intro .gazette .swap,.gazette .swap,#intro .gazette [data-copy],.gazette [data-copy]{flex:none;color:var(--rd);font:700 clamp(12px,1.4cqw,14px)/1.6 var(--serif);padding:.5cqw 0;text-decoration:underline;text-underline-offset:.3em}
+.gazette .running{justify-content:center;font:900 clamp(14px,2.28cqw,25px)/1.18 var(--serif);border-block:clamp(4px,.68cqw,7px) double;text-align:center;padding:1.3cqw 0;letter-spacing:.02em}
+.gazette .running span:last-child{font:900 clamp(12px,2cqw,20px)/1.14 'Arial Narrow',Arial,sans-serif;letter-spacing:.04em}
+.gazette .star{color:var(--rd)}
+.gazette .notes{display:grid;grid-template-columns:23fr 54fr 23fr;gap:2cqw;padding:1.8cqw 0;border-bottom:clamp(4px,.72cqw,7px) double;align-items:start}
+.gazette .columns{display:grid;grid-template-columns:1fr 1fr;gap:1.8cqw;grid-auto-flow:column;grid-template-rows:auto auto}
+.gazette .columns>div{padding:0 0 0 1.55cqw;border-left:1px solid #38332987}
+.gazette .columns em{display:block;color:#645e54;font:700 clamp(10px,1.1cqw,12px)/1.25 var(--mono)}
+.gazette .columns b{font:900 clamp(17px,2.18cqw,23px)/1.25 var(--serif);display:block;margin:4px 0}
+.gazette .columns span{display:block;font:500 clamp(12px,1.52cqw,15px)/1.55 var(--serif)}
+.gazette .notes button{min-width:0;width:100%}
+.gazette .notes button div{overflow:hidden;aspect-ratio:1.22;position:relative;background:#e7e4de}
+.gazette .notes .negative{background:var(--bk);padding:6% 2%}
+.gazette .negative:before,.gazette .negative:after{content:'';position:absolute;left:2%;right:2%;height:4%;background:repeating-linear-gradient(to right,var(--pg) 0 4%,transparent 4% 8%)}
+.gazette .negative:before{top:1.6%}.gazette .negative:after{bottom:1.6%}
+.gazette .negative img{width:100%;height:100%;mix-blend-mode:normal}
+.gazette .drawing img{width:100%;height:100%;object-position:50% 22%;transform:scale(1.5);transform-origin:45% 40%}
+.gazette .drawing.tech img{position:absolute;top:-61%;left:-25%;width:221%;height:auto;transform:none}
+.gazette .notes small{display:block;margin:.95cqw 0 .4cqw;color:var(--rd)}
+.gazette .notes button b{font:800 clamp(14px,1.72cqw,18px)/1.35 var(--serif)}
+.gazette .notes button:is(:hover,:focus-visible) img{filter:none;mix-blend-mode:normal}
+.gazette .notes button:is(:hover,:focus-visible) b{color:var(--rd)}
+.gazette .letter{padding:1.4cqw 0;font:700 clamp(16px,2.4cqw,26px)/1.3 var(--serif);border-bottom:1px solid}
+.gazette .letter div{font-style:italic}
+.gazette .endline{padding:12px 0 16px}
+.gazette .endline span:last-child{flex:none}
+@container(max-width:720px){
+.gazette .lead{grid-template-columns:1fr;margin:13px 0;gap:15px}
+.gazette .report{order:2;display:grid;grid-template-columns:30fr 70fr;grid-template-rows:auto 1fr;gap:14px;border:0;padding:10px 0 0;border-top:1px solid}
+.gazette #aboutText{grid-column:2;grid-row:1/3;font-size:clamp(14px,3.4cqw,16px)}
+.gazette .signature{align-self:start;padding:10px 4px}
+.gazette .signature h1{font-size:5.7cqw}
+.gazette .signature div{font-size:2.4cqw;letter-spacing:.04em}
+.gazette .sketch{grid-row:2;align-self:start;margin:0;padding-top:10px}
+.gazette .sketch>div{margin-top:6px}
+.gazette .folio{grid-template-columns:1fr 3.5fr 1fr;padding:7px 0}
+.gazette .brand{gap:1cqw}.gazette .journal{width:86%}
+.gazette .special{padding-top:14px}
+.gazette .byline{margin-top:7px}
+.gazette .running{padding:10px 0;flex-wrap:wrap}.gazette .running .star{display:none}
+.gazette .notes{grid-template-columns:1fr 1fr;gap:15px;padding:14px 0}
+.gazette .notes .columns{grid-column:1/3;grid-row:2;gap:16px}
+.gazette .letter{flex-wrap:wrap;padding:12px 0}
+.gazette .columns span{font-size:14px}.gazette .columns>div{padding-left:9px}
+.gazette .notes small{margin:8px 0 4px}
+}
+.gazette .notes button b{text-wrap:balance}
+.gazette .signature div{padding-inline:.35em}
+@container(min-width:840px){.gazette #aboutText{font-size:1.77cqw;line-height:1.78}}
+.gazette .drawing.tech img{width:208%;left:-21%;top:-55%}
+.gazette .story h2 text{letter-spacing:0}
+.gazette .story h2 svg:last-child{margin-top:.45cqw}
+
+#dialog.press article>.row{width:min(94%,var(--sheet,900px));position:relative;min-height:52px;gap:15px}
+#dialog #cvLaunch,#dialog #readTrack,#dialog.resumeOn #intro,#dialog.resumeOn .row,#dialog:not(.resumeOn) #cvRoot,#dialog:not(.resumeOn) #cvNav{display:none}
+#dialog.press:not(.resumeOn) #cvLaunch{display:flex;margin-left:auto;color:#b33d1e;font-weight:700;align-items:center;gap:7px;font-size:14px;border:0;border-radius:0;padding:6px 0;transition:transform .2s}
+#dialog.press #cvLaunch:hover{transform:translateY(-2px);text-decoration:underline;text-underline-offset:5px}
+#dialog.press #readTrack{display:block;position:absolute;left:0;top:51px;z-index:3;width:100%;height:2px;transform-origin:left;background:#b64226;pointer-events:none}
+#dialog.press{--sheet:900px}
+.gazette{width:min(94%,var(--sheet,900px))}
+.gazette .lead{grid-template-columns:minmax(0,1fr) minmax(0,var(--story,61%));gap:calc(2cqw * var(--gut,1))}
+.gazette .report{padding-right:calc(2cqw * var(--gut,1));gap:calc(1.6cqw * var(--gut,1))}
+.gazette .signature h1{font-size:clamp(24px,3.25cqw,41px)}
+.gazette .signature div{font-size:clamp(11px,1.38cqw,17px)}
+.gazette #aboutText{font-size:calc(clamp(14px,1.82cqw,19px) * var(--bodyK,1));line-height:1.68}
+.gazette .sketch{display:flex;align-items:center;justify-content:space-between;gap:6%;margin-top:auto;padding-top:1.2cqw}
+.gazette .sketch svg{width:45%;max-width:145px}
+.gazette .sketch>div{display:none}
+.gazette .sketch .jumpCV,#intro .gazette .jumpCV{flex:1;display:block;text-align:left;border-bottom:1px solid;padding:7px 0;white-space:normal;font:700 clamp(12px,1.75cqw,19px)/1.45 var(--serif)}
+.gazette .jumpCV small{display:block;font:700 clamp(10px,1.1cqw,13px)/1.5 var(--mono);color:var(--rd);margin-bottom:6px}
+.gazette .jumpCV span{float:right}
+.gazette .photoBox{flex:0 0 auto;max-height:none;aspect-ratio:1 / var(--picH,.61)}
+.gazette .story h2{margin-bottom:calc(1.5cqw * var(--gut,1));padding-bottom:calc(1.5cqw * var(--gut,1))}
+.gazette .story h2 svg{width:calc(100% * var(--headK,1));margin-inline:auto}
+#intro .gazette .printpic,.gazette .printpic{display:block;cursor:crosshair;padding:0;background:var(--pg);border-radius:0;overflow:hidden}
+.gazette .printpic .underprint{opacity:0;filter:none;mix-blend-mode:normal;transition:opacity .38s;pointer-events:none}
+.gazette .printpic.natural .underprint{filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
+.gazette .printpic.pinned .underprint,.gazette .printpic:focus-visible .underprint{opacity:1}
+.gazette .printpic.pinned:after{display:none}
+.gazette .printpic:focus-visible{outline:2px solid var(--rd);outline-offset:2px}
+@media(hover:hover) and (pointer:fine){
+.gazette .printpic:not(.pinned):hover .underprint{opacity:1;mask-image:radial-gradient(ellipse 75% 100% at var(--mx,50%) var(--my,50%),black 15%,#000a 58%,transparent 100%)}
+.gazette .notes button:hover,.gazette .jumpCV:hover{transform:perspective(680px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));color:var(--rd);filter:drop-shadow(0 8px 6px #23140029)}
+}
+.gazette .notes button,.gazette .jumpCV{transition:transform .24s,filter .25s,color .25s}
+.gazette .notes button img{transition:filter .4s}
+.gazette .columns>div{transition:transform .2s,border-color .2s}
+.gazette .columns>div:hover{border-color:var(--rd);transform:translateX(3px)}
+.gazette .columns>div:hover em{color:var(--rd)}
+.gazette .flowText{border-block:5px double;overflow:hidden;padding:9px 0;margin-top:12px;white-space:nowrap;font:700 clamp(12px,1.6cqw,16px)/1.25 var(--serif)}
+.gazette .motionLine{display:flex;width:max-content;animation:rollJ 36s linear infinite}
+.gazette .motionLine>div{display:flex;align-items:center}
+.gazette .motionLine span{margin:0 18px}
+.gazette .motionLine .star{margin:0}
+.gazette .flowText:hover .motionLine{animation-play-state:paused}
+@keyframes rollJ{to{transform:translateX(-50%)}}
+@keyframes riseJ{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+#dialog.press:not(.resumeOn) .gazette,#dialog.resumeOn .cvSheet{animation:riseJ .3s ease-out}
+@container(max-width:720px){
+.gazette .lead{grid-template-columns:1fr;gap:14px}
+.gazette .report{padding:10px 0 0;gap:12px}
+.gazette .signature h1{font-size:5.7cqw}
+.gazette .signature div{font-size:2.35cqw}
+.gazette .sketch{display:block}
+.gazette .sketch svg{width:100%}
+.gazette .sketch .jumpCV,#intro .gazette .jumpCV{width:100%}
+.gazette .story{width:clamp(72%,calc(var(--story) * 1.55),100%);margin:auto}
+.gazette .story .byline{flex-wrap:wrap}
+.gazette .story .byline>span{flex:1;min-width:90px}
+.gazette #aboutText{font-size:calc(clamp(14px,3.6cqw,16px) * var(--bodyK,1))}
+}
+@media(max-width:520px){
+#dialog.press article>.row{gap:6px}
+#dialog.press .row b{font-size:10px;max-width:35%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#dialog.press:not(.resumeOn) #cvLaunch,#dialog.press #exit{font-size:12px;padding:6px 2px}
+}
+#dialog.resumeOn,#dialog.resumeOn article,.proofCV,.cvSurface{background:#fffefa;color:#1e2425}
+#dialog.resumeOn #cvNav{display:flex;flex:0 0 52px;align-items:center;justify-content:space-between;width:min(94%,980px);margin:auto;border-bottom:1px solid #c5c3bd}
+#cvNav b{font:700 12px/1.3 'Courier New',monospace;letter-spacing:.12em}
+#cvNav button{padding:6px 0;font-size:14px}
+#cvNav #printCV{background:#212522;color:white;padding:7px 15px;border-radius:20px}
+#cvNav #printCV:hover{background:#a7381e}
+#cvRoot{flex:1;overflow:auto;overscroll-behavior:contain;min-height:0}
+.cvSheet{container-type:inline-size;width:min(89%,830px);margin:0 auto;padding:clamp(26px,5vw,65px) 0 38px;font:15px/1.72 Arial,'Microsoft YaHei',sans-serif;overflow-wrap:anywhere;color:#202422;--red:#a53719}
+.cvSheet *{box-sizing:border-box}
+.cvSheet :is(.cvFolio,.cvEnd,.cvTop,.cvEntryHead){display:flex;align-items:center;justify-content:space-between;gap:1em}
+.cvSheet :is(.cvFolio,.cvEnd,.roman,.cvTag span,.cvEntryHead span){font:700 12px/1.45 'Courier New',monospace;letter-spacing:.08em}
+.cvFolio{padding-bottom:10px;border-bottom:2px solid}
+.cvTop{padding:32px 0}
+.cvName{min-width:0}
+.cvSheet .cvName h2{font:900 clamp(34px,6.9cqw,58px)/1.25 Georgia,'Songti SC','Noto Serif CJK SC',SimSun,serif;letter-spacing:.08em;margin:0 0 6px}
+.cvSheet .roman{color:var(--red);letter-spacing:.18em}
+.cvSheet .cvJob{font-weight:700;font-size:18px;line-height:1.45;margin-top:14px}
+.cvSheet .cvInfo,.cvSub{font-size:14px;color:#575e5c;margin-top:5px;white-space:pre-line}
+.cvSheet .cvFace{flex:none;width:clamp(88px,17cqw,138px);aspect-ratio:3/4;object-fit:cover;outline:1px solid #29221c48;outline-offset:3px}
+.cvIntro{margin-bottom:26px;white-space:pre-line;font-size:16px}
+.cvGroup{display:grid;grid-template-columns:22% minmax(0,1fr);gap:3%;border-top:1px solid #bdbfba;padding:25px 0}
+.cvSheet .cvTag span{color:var(--red);font-size:11px;display:block;margin:3px 0 6px}
+.cvSheet .cvTag h3{font:800 clamp(17px,2.7cqw,23px)/1.3 Georgia,'Songti SC',SimSun,serif;margin:0}
+.cvEntry+.cvEntry{margin-top:21px;border-top:1px dotted #cccac1;padding-top:18px}
+.cvSheet .cvEntryHead{align-items:baseline;line-height:1.43;font-size:18px}
+.cvSheet .cvEntryHead span{text-align:right;color:#565957;max-width:42%;flex:none}
+.cvText{margin-top:7px;white-space:pre-wrap}
+.cvEnd{border-top:2px solid;padding-top:13px}
+.cvEnd span:last-child{color:var(--red)}
+@container(max-width:590px){
+ .cvGroup{display:block;padding:18px 0}
+ .cvTag{margin-bottom:15px}
+ .cvTag h3{font-size:19px}
+ .cvSheet .cvEntryHead{flex-wrap:wrap;gap:4px;font-size:17px}
+ .cvSheet .cvEntryHead span{max-width:none;text-align:left}
+ .cvSheet .cvJob{font-size:15px}
+ .cvSheet .cvFolio{font-size:10px}
+ .cvTop{padding-block:22px}
+}
+@media(prefers-reduced-motion:reduce){.gazette *,.gazette,#dialog.press .gazette,#dialog.resumeOn .cvSheet{animation:none!important;transition:none!important;transform:none!important}.gazette .flowText{white-space:normal}.gazette .motionLine{width:100%}.gazette .motionLine>div+div,.gazette .motionLine>div>span:nth-child(n+5){display:none}.gazette .motionLine>div{flex-wrap:wrap;justify-content:center}}
+@media print{
+ @page{size:A4;margin:15mm}
+ html,body,body.night{display:block!important;background:white!important;height:auto!important;overflow:visible!important}
+ body:has(#dialog.resumeOn)>*:not(#dialog),#dialog.resumeOn article>*:not(#cvRoot){display:none!important}
+ #dialog.resumeOn,#dialog.resumeOn article,#dialog.resumeOn #cvRoot{position:static!important;display:block!important;overflow:visible!important;width:100%!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important;color:#111!important;background:white!important;animation:none!important;box-shadow:none!important}
+ #dialog.resumeOn .cvSheet{padding:0;width:100%;font-size:10.5pt;animation:none!important;container-type:normal}
+ .cvSheet .cvTop{padding:14pt 0}.cvSheet .cvName h2{font-size:30pt}.cvSheet .cvFace{width:28mm}.cvSheet .cvTag h3{font-size:14pt}.cvSheet .cvJob,.cvSheet .cvEntryHead{font-size:12pt}
+ .cvSheet .cvGroup{display:block;padding:12pt 0}.cvSheet .cvTag{display:flex;align-items:center;gap:10px;margin-bottom:6pt;break-after:avoid}
+ .cvSheet .cvEntryHead,.cvSheet .cvSub{break-after:avoid}
+ .cvSheet .cvEntry,.cvTop,.cvEnd{break-inside:avoid}
+ .cvSheet .cvText{orphans:3;widows:3}
+ .cvSheet .cvEntry+.cvEntry{margin-top:8pt;padding-top:8pt}
+}
+.gazette .jumpCV small span{float:none}
+.gazette .jumpCV small{letter-spacing:.06em}
+.gazette .sketch .jumpCV span{margin-left:0}
+@container(max-width:720px){.gazette .report{grid-template-rows:auto auto}.gazette .sketch{align-self:center}.gazette .sketch .jumpCV small{font-size:10px}}
+@media(max-width:460px){#cvNav #printCV{font-size:12px;padding:6px 9px}#cvNav button{font-size:12px}#cvNav b{font-size:11px}}
+
+#room{position:fixed;inset:0}
+#cover.focusing{overflow:hidden;pointer-events:none}
+#cover.focusing *{pointer-events:none!important}
+#cover.focusing .plate,#cover.focusing .plate img{will-change:transform}
+#cover.focusing .plate img{transform:none;transition:opacity .18s,transform .55s}
+.takeFinder{position:absolute;inset:7% 9%;opacity:0;pointer-events:none;color:var(--ink2)}
+.takeFinder i{position:absolute;width:clamp(14px,2vw,33px);height:clamp(14px,2vw,33px);border:solid currentColor;border-width:1.5px 0 0 1.5px}
+.takeFinder i:nth-child(1){left:0;top:0}.takeFinder i:nth-child(2){right:0;top:0;transform:rotate(90deg)}
+.takeFinder i:nth-child(3){right:0;bottom:0;transform:rotate(180deg)}.takeFinder i:nth-child(4){left:0;bottom:0;transform:rotate(270deg)}
+#cover .takeFinder svg{position:absolute;left:50%;top:50%;width:clamp(50px,6vw,86px);height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 2px #231a1380);color:#fffaf1}
+#jinLens{position:fixed;inset:0;z-index:8;isolation:isolate;color:#272620;--dot:#be4926;--b1:#302f2c;--b2:#1e1d1b;--b3:#11110f;--rim:#5e5c54;touch-action:none;overflow:hidden}
+#jinLens.lowlight{color:#fff6e8;--dot:#ff8761;--b1:#29272c;--b2:#151822;--b3:#080c11;--rim:#574447}
+#iris{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.takeReadout{font:12px/1.2 'Courier New',monospace;letter-spacing:.14em;position:absolute;bottom:6%;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:16px;opacity:0}
+.takeReadout span{flex:1;white-space:nowrap}.takeReadout span:first-child{text-align:right}
+.takeReadout i{display:inline-block;height:7px;width:7px;background:var(--dot);border-radius:50%;vertical-align:1px}
+.takeReadout b{font-weight:normal}.takeMeter{position:relative;width:111px;height:12px;display:grid;place-items:center}
+.takeMeter:before,.takeMeter:after{grid-area:1/1;content:'';width:100%;height:4px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 5px);opacity:.55}
+.takeMeter:after{width:101px;height:9px;background-size:25px;background-image:linear-gradient(90deg,currentColor 1px,transparent 1px)}
+.takeMeter u{position:absolute;width:3px;left:calc(50% - 1.5px);height:16px;background:var(--dot);z-index:1}
+#takeSkip{position:absolute;right:4%;top:4%;font-size:13px;background:#fff9eecc;color:#272620;letter-spacing:.04em;border:1px solid #30241939;padding:7px 14px}
+#takeSkip span{margin-left:5px}
+.lowlight #takeSkip{background:#151822bc;color:#fff7e9;border-color:#fff4}
+#takeSkip:hover,#takeSkip:focus-visible{background:var(--dot);color:white}
+#takeWait{position:absolute;bottom:10%;left:0;right:0;text-align:center;font-size:13px;letter-spacing:.09em}
+#room.priming>:not(#world){opacity:0!important}
+@media(max-width:650px){.takeReadout{font-size:10px;gap:10px}.takeFinder{inset:5% 11%}#takeSkip{top:16px;right:16px}}
+/* Keep the exit hit area still while the work itself slides into view. */
+#dialog:not(.press) article{animation:panelIn .22s ease-out}
+#dialog:not(.press) #gallery{animation:slide .34s ease-out}
+@keyframes panelIn{from{opacity:.12}}
+
+#cover .bookTitle .myTitle{color:inherit}
+#cover .cnTitle,.myTitle{overflow-wrap:anywhere}
+#cover .who,#cover .myTitle,.issueYear{white-space:normal}
+#cover .cnTitle .who{color:inherit}
+#cover .cCopy p{max-width:40vw;overflow-wrap:anywhere}
+#detail,#caption,.jBody small,.cnTitle,.gazette [data-p]{overflow-wrap:anywhere}
+#detail{max-height:15vh;overflow-y:auto;min-height:1.6em}
+#gallery.empty #view,#gallery.empty>.row{display:none}
+#gallery.empty{justify-content:center}
+#gallery.empty #detail{font-size:16px}
+@media(max-width:820px) and (orientation:portrait),(max-width:675px){#cover .cCopy p{max-width:100%}}
 </style>
 <body>
 <main id="cover" aria-label="作品集封面">
@@ -113,23 +379,54 @@ article{padding:3vh 3vw;background:#faf9f3;color:#21231e;width:min(60%,940px);he
  </div>
  <div class="hero">
   <div class="cCopy">
-   <div class="edition">SELECTED WORKS · R6 <b></b> 2026</div>
-   <h1><span class="bookTitle" lang="en">Portfolio<span>.</span></span><span class="cnTitle">金城昊作品集</span></h1>
+   <div class="edition">SELECTED WORKS <b></b> <span class="issueYear">2026</span></div>
+   <h1><span class="bookTitle" lang="en"><span class="myTitle">Portfolio</span><span>.</span></span><span class="cnTitle"><span class="who">金城昊</span>作品集</span></h1>
    <p>白天，在工作室做产品设计。<br>入夜，在暗房里看我的摄影作品。</p>
    <button class="enter" id="enter" onclick="enterRoom()"><span aria-live="polite" id="entryname">进入 3D 工作室</span><svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button><div id="notice" hidden style="margin-top:12px;font-size:13px">3D 加载遇到问题，可先浏览下方作品，或 <a style="color:inherit" href="?cpu=1">切换兼容模式</a>。</div>
   </div>
   <button class="plate" aria-label="进入三维房间" onclick="enterRoom()" tabindex="-1">
-    <img id="studioDay" alt="秋日工作室里的打印机、喷涂箱和工作台" src="Jin-Studio-Web/day.jpg">
-    <img id="studioNight" alt="秋夜暗房里的放大机和晾晒的照片" src="Jin-Studio-Web/night.jpg">
+    <img id="studioDay" alt="秋日工作室里的打印机、喷涂箱和工作台" src="jin-day.jpg?v=my5j7c7g">
+    <img id="studioNight" alt="秋夜暗房里的放大机和晾晒的照片" src="jin-night.jpg?v=my5j7c7g">
+    <span class="takeFinder" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+      <svg viewBox="0 0 78 78" fill="none">
+       <circle cx="39" cy="39" r="29" stroke="currentColor" stroke-width=".8" opacity=".6"/>
+       <path d="M29 15h-14v14m34-14h14v14M15 49v14h14m34-14v14H49" stroke="currentColor" stroke-width="1.3"/>
+       <path d="M39 31v16m-8-8h16" stroke="currentColor" stroke-width="1.25"/>
+      </svg>
+    </span>
+
   </button>
  </div>
  <div class="cIndex">
    <div class="indexHeading">作品直达 <span>INDEX</span></div>
-   <button class="jump" onclick="openWork('design')"><span class="swatch product"><img id="dThumb" src="Jin-Studio-Web/pages0.jpg" alt=""></span><span class="jBody"><span>产品设计</span><small>家庭厨余堆肥机 · 从试配到组装</small></span><svg viewBox="0 0 24 24"><path d="M4 20 20 4H6m14 0v14"/></svg></button>
-   <button class="jump" onclick="openWork('photo')"><span class="swatch"><img id="pThumb" src="Jin-Studio-Web/photos0.jpg" alt=""></span><span class="jBody"><span>摄影选集</span><small>舞台内外与街头日常 · 5 幅</small></span><svg viewBox="0 0 24 24"><path d="M4 20 20 4H6m14 0v14"/></svg></button>
+   <button class="jump" onclick="openWork('design')"><span class="swatch product"><img id="dThumb" src="jin-pages0.jpg?v=my5j7c7g" alt=""></span><span class="jBody"><span>产品设计</span><small><span class="designLabel">家庭厨余堆肥机 · 从试配到组装</span></small></span><svg viewBox="0 0 24 24"><path d="M4 20 20 4H6m14 0v14"/></svg></button>
+   <button class="jump" onclick="openWork('photo')"><span class="swatch"><img id="pThumb" src="jin-photos0.jpg?v=my5j7c7g" alt=""></span><span class="jBody"><span>摄影选集</span><small><span class="photoLabel">我镜头下的世界</span><span class="totalLabel"> · 12 幅</span></small></span><svg viewBox="0 0 24 24"><path d="M4 20 20 4H6m14 0v14"/></svg></button>
  </div>
 </main>
 
+<div id="jinLens" hidden>
+ <div class="takeReadout" aria-hidden="true">
+  <span><i></i> <b id="takeId"></b></span>
+  <div class="takeMeter"><u></u></div>
+  <span id="takeMode"></span>
+ </div>
+ <svg id="iris" viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" hidden>
+  <defs>
+   <linearGradient id="bladePaint" x1="0%" y1="25%" x2="100%" y2="70%">
+    <stop stop-color="var(--b1)"/><stop offset=".52" stop-color="var(--b2)"/><stop offset="1" stop-color="var(--b3)"/>
+   </linearGradient>
+   <path id="leafBody" fill="url(#bladePaint)" stroke="var(--b2)" stroke-width="3" stroke-linejoin="round"/><path id="leafRim" stroke="var(--rim)" stroke-width="1.25" fill="none"/>
+  </defs>
+  <g id="irisLeaves">
+   <use href="#leafBody"/><use href="#leafBody" transform="rotate(45)"/><use href="#leafBody" transform="rotate(90)"/><use href="#leafBody" transform="rotate(135)"/>
+   <use href="#leafBody" transform="rotate(180)"/><use href="#leafBody" transform="rotate(225)"/><use href="#leafBody" transform="rotate(270)"/><use href="#leafBody" transform="rotate(315)"/>
+   <use href="#leafRim"/><use href="#leafRim" transform="rotate(45)"/><use href="#leafRim" transform="rotate(90)"/><use href="#leafRim" transform="rotate(135)"/>
+   <use href="#leafRim" transform="rotate(180)"/><use href="#leafRim" transform="rotate(225)"/><use href="#leafRim" transform="rotate(270)"/><use href="#leafRim" transform="rotate(315)"/>
+  </g>
+ </svg>
+ <div id="takeWait" role="status"></div><button id="takeSkip">跳过动画 <span aria-hidden="true">↗</span></button>
+</div>
 <div id="room" hidden inert>
 <canvas id=world tabindex=0 aria-label="交互式三维工作室"></canvas><canvas id=fx style="position:fixed;left:0;top:0;pointer-events:none"></canvas><canvas id=fade hidden></canvas><canvas id=edge hidden></canvas><div id=marks></div><div id=fan style="display:none" hidden><i></i><i></i></div>
 <header><button class=id title="返回作品集封面" onclick="coverAgain()">JIN’S STUDIO<b>.</b><small>← 返回作品集封面</small></button><nav><button onclick="openWork('design')">设计</button><button onclick="openWork('photo')">摄影</button><button onclick="openWork('about')">关于我</button><button id=mood onclick="changeLight()">黑夜</button></nav></header>
@@ -138,9 +435,47 @@ article{padding:3vh 3vw;background:#faf9f3;color:#21231e;width:min(60%,940px);he
 <div class=help><span class=desk>拖动旋转　 /　 滚轮缩放　 /　 右键平移　 /　 悬停查看互动</span><span class=mob>拖动旋转　·　双指缩放　·　轻点物件</span></div>
 <div id=hint hidden></div>
 </div>
-<div id=dialog role="dialog" aria-modal="true" aria-labelledby="caption" hidden onclick="if(event.target===this)quit()"><article><div class=row><b id=caption></b><button id=exit onclick="quit()">返回房间 ×</button></div>
+<div id=dialog role="dialog" aria-modal="true" aria-labelledby="caption" hidden onclick="if(event.target===this)quit()"><article><div class=row><b id=caption></b><button id="cvLaunch">完整简历 ↗</button><button id=exit onclick="quit()">返回房间 ×</button></div>
 <div id=gallery><div id=view><img id=image onclick="this.classList.toggle('large')"></div><div id=detail></div><div class=row><button onclick="next(-1)">上一页</button><span id=page></span><button onclick="next(1)">下一页</button></div></div>
-<div id=intro><div class=eyebrow>PRODUCT DESIGN & PHOTOGRAPHY</div><h1>金城昊</h1><p id="aboutText" style="white-space:pre-line;overflow-wrap:anywhere"></p><p id="address"></p><button onclick="openWork('design')">产品设计</button>　<button onclick="openWork('photo')">摄影作品</button></div></article></div>
+<div id="cvNav" hidden><button id="backPaper">← 返回手记</button><b>个人简历</b><button id="printCV">打印 / 保存 PDF</button></div><div id="readTrack"></div><div id="cvRoot" hidden></div><div id=intro hidden><div class="gazette">
+<div class="special">STUDIO NOTES &nbsp; / &nbsp; 人物特刊</div>
+<div class="folio"><span data-p="issue"></span><div class="brand"><span>✳</span><svg class="journal" role="img" aria-label="The Studio Journal" viewBox="0 0 12083 1030" fill="currentColor"><g transform="translate(0 781) scale(1 -1)"><path transform="translate(0 0)" d="M948 745 811 611Q765 597 707 597Q648 597 550 614Q521 588 508.5 567.0Q496 546 496 518Q496 488 517 462Q552 419 574 399Q666 312 666 279Q666 233 535 136Q665 84 711 84Q740 84 773 99Q801 111 859 148L871 121Q794 50 666 -34Q596 -34 497 9Q404 47 358 47Q316 47 300 42Q258 26 201 -17L187 3Q296 100 403 153Q464 153 506 144Q539 170 539 206Q539 235 457 312Q427 341 398 376Q378 401 369 427Q427 542 521 620Q298 662 268 662Q202 662 176 641Q156 624 156 594Q156 540 237 494L239 483L146 406Q80 456 80 514Q80 594 162 667Q283 768 427 768Q487 768 636 740Q746 724 805 724Q882 724 948 781Z"/><path transform="translate(1028 0)" d="M553 306 550 170Q544 43 527 -35Q443 -133 311 -229L283 -214Q321 -188 366 -145Q392 -119 405 -68Q426 3 426 130Q426 213 412 381Q343 417 288 428L227 392Q221 304 221 260Q221 191 227 145Q253 106 288 68Q237 39 157 -27Q123 25 80 70Q98 320 98 488Q98 630 87 750L108 760L135 675Q256 748 311 776L331 759Q306 744 292 733Q229 681 229 573L227 426Q286 458 390 532Q447 502 550 463Z"/><path transform="translate(1661 0)" d="M474 409Q402 348 202 205Q209 162 222 154Q262 123 337 77Q379 83 461 122L471 104Q328 13 248 -32Q168 20 86 97Q80 159 80 219Q80 314 96 418L313 532Q412 449 474 409ZM356 357Q326 376 282.0 407.5Q238 439 224 451Q200 341 200 242Q293 306 356 357Z"/><path transform="translate(2483 0)" d="M1011 295Q1011 191 897 95Q744 -35 495 -35Q320 -35 200 68Q80 168 80 353Q80 516 222 638Q284 689 356.0 717.5Q428 746 547 774Q575 764 625.5 741.0Q676 718 691 712Q814 660 868 660Q911 660 940 685Q961 703 977 738L1005 722Q986 672 937 629Q880 583 801 564Q761 554 739 554Q707 554 659 580L511 655Q443 689 410 689Q353 689 306 651Q214 574 214 440Q214 253 341 146Q458 46 627 46Q782 46 870 121Q916 160 916 224Q916 280 868 320Q816 364 711 364Q655 364 566 345Q433 320 425 320Q359 320 324 350Q292 378 292 423Q292 480 353 531Q394 565 470 582L485 566Q472 562 451 545Q417 518 417 485Q417 454 437.0 437.0Q457 420 516 420Q587 420 674 435Q691 438 721.5 444.5Q752 451 777.0 455.0Q802 459 825 459Q909 459 958 418Q1011 371 1011 295Z"/><path transform="translate(3574 0)" d="M487 95 286 -31Q236 20 166 68Q173 151 173 406H80V415L97 458H173V625L360 739L374 723Q337 694 321 676Q314 669 309.5 599.0Q305 529 305 458H426V450L408 406H304Q304 237 309 154Q313 138 318 132Q354 92 398 82Q424 88 482 118Z"/><path transform="translate(4141 0)" d="M752 99 573 -36 500 82Q407 45 316 -40Q257 6 146 47Q170 82 185 130Q204 201 204 253Q204 308 183 402Q159 427 135 434L96 412L80 428L231 534Q305 478 320 468L324 293Q324 238 314 188Q303 143 285 118Q321 110 417 70L492 111L488 479L625 529L640 519Q621 385 621 179Q621 167 633.5 138.5Q646 110 663 95Q671 89 676 89Q687 90 689 92L746 114Z"/><path transform="translate(4973 0)" d="M659 416Q659 262 609 122Q560 83 368 -33Q258 29 182 96Q177 121 177 184Q177 279 185 379Q255 442 372 519L396 507Q370 487 323 440Q311 380 311 287Q311 234 316 167Q385 107 469 75Q525 168 525 349Q525 401 520 464Q422 543 335 588Q255 631 198 631Q154 631 96 608L80 629Q149 666 281 714Q346 712 446 659Q561 598 651 537Q659 471 659 416Z"/><path transform="translate(5712 0)" d="M447 98Q385 61 264 -29L182 63Q193 154 193 262Q193 338 187 414L144 437L100 418L80 432Q188 503 234 540Q260 520 326 477Q321 372 321 286L324 156Q324 140 338 123Q360 93 373 93Q384 93 392 97L442 119ZM351 695 261 610Q207 647 160 693L263 775Q302 733 351 695Z"/><path transform="translate(6239 0)" d="M541 381Q541 309 537 250Q530 158 513 101Q393 21 246 -38Q158 12 81 73Q80 96 80 140Q80 270 105 409Q230 476 339 545Q423 493 540 463ZM417 307Q417 325 412 400Q340 410 248 449Q213 389 213 269Q213 230 221 148Q306 82 385 62Q417 178 417 307Z"/><path transform="translate(7128 0)" d="M784 662Q659 602 532 566Q513 574 447 612Q371 654 315 654Q266 654 238 631Q215 612 182 560L161 576Q217 673 272 720Q331 770 400 770Q420 770 452 754Q492 735 529 711Q571 682 603 667Q633 654 654 654Q693 654 784 688ZM735 584Q643 505 642 420Q642 349 664 275Q698 157 698 95Q698 -11 621 -76Q522 -160 402 -160Q318 -160 285 -131Q241 -95 230 -25Q217 58 203 69Q183 86 156 86Q130 86 90 67L80 87Q138 126 190 147Q241 168 283 168Q324 168 347 148Q359 138 361 111Q363 104 363 -2Q363 -66 405 -102Q429 -121 455 -121Q503 -121 532 -95Q568 -64 568 7Q568 68 529 193Q500 282 500 351Q500 386 506 409Q594 517 707 594Z"/><path transform="translate(7992 0)" d="M541 381Q541 309 537 250Q530 158 513 101Q393 21 246 -38Q158 12 81 73Q80 96 80 140Q80 270 105 409Q230 476 339 545Q423 493 540 463ZM417 307Q417 325 412 400Q340 410 248 449Q213 389 213 269Q213 230 221 148Q306 82 385 62Q417 178 417 307Z"/><path transform="translate(8613 0)" d="M752 99 573 -36 500 82Q407 45 316 -40Q257 6 146 47Q170 82 185 130Q204 201 204 253Q204 308 183 402Q159 427 135 434L96 412L80 428L231 534Q305 478 320 468L324 293Q324 238 314 188Q303 143 285 118Q321 110 417 70L492 111L488 479L625 529L640 519Q621 385 621 179Q621 167 633.5 138.5Q646 110 663 95Q671 89 676 89Q687 90 689 92L746 114Z"/><path transform="translate(9445 0)" d="M578 445Q545 414 463 362Q458 357 450 357Q433 357 407 377L355 421Q349 418 334 406Q330 364 330 267L332 166Q333 150 350 133L420 79L521 114L522 90L326 -29Q268 26 185 86Q200 137 200 251Q200 322 195 384Q162 417 142 429L92 416L80 432L237 534L333 464V429L454 532Q495 473 513 458Q522 450 538.0 450.0Q554 450 578 460Z"/><path transform="translate(10103 0)" d="M764 99Q699 59 591 -29Q566 7 500 77Q514 146 514 247Q514 310 509 390Q477 406 387 431L317 396L318 146L387 70L261 -32Q212 22 173 54Q184 88 184 190Q184 235 176 414L149 438L100 415L80 431L227 536Q282 496 320 479Q318 425 318 425Q408 474 489 536Q539 509 655 464Q643 359 643 226L644 149L697 90Q727 101 755 118Z"/><path transform="translate(10947 0)" d="M653 93 489 -33Q453 21 408 61L407 90L196 -36Q143 8 81 82Q80 105 80 149Q80 280 103 415Q200 457 325 533Q378 512 468 497L542 529L551 521Q532 446 532 295L535 162L594 90Q604 90 647 113ZM405 124 403 414Q337 414 239 440Q209 393 209 267Q209 230 213 156Q279 92 305 75Q330 75 405 124Z"/><path transform="translate(11680 0)" d="M323 97 152 -27 80 62Q92 173 92 353L83 747L105 751L127 670Q214 728 300 771L313 760Q297 749 269 721Q242 694 233 658Q220 607 220 550L218 373Q218 221 228 127L257 94Q275 94 313 114Z"/></g></svg><span>✳</span></div><span data-p="year"></span></div>
+<div class="lead">
+<div class="report">
+<div class="signature"><h1 data-p="name"></h1><div data-p="mast"></div></div>
+<div id="aboutText" data-p="bio"></div>
+<div class="sketch">
+<svg viewBox="0 0 210 117" fill="none" stroke="currentColor" stroke-linejoin="round" aria-label="工作室图记，相机结构与取景框" role="img">
+ <defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M0 4L4 0" stroke-width=".65"/></pattern></defs>
+ <path d="M4 20V5H20M190 5H206V20M206 97V112H190M20 112H4V97" stroke-width="1.6"/>
+ <path d="M14 59H196M106 4V113M38 14L178 104M174 14L35 104" stroke-width=".65" stroke-dasharray="3 4" opacity=".65"/>
+ <g stroke-width="1.6"><path d="M39 32H75L85 17H122L132 32H171V94H39Z" fill="var(--pg)"/>
+ <path d="M39 48H171V85H39Z" fill="url(#hatch)"/><path d="M47 32V25H65V32M143 32V23H163V32M48 25H64M142 40H162V48H142Z"/>
+ <circle cx="105" cy="63" r="38" fill="var(--pg)"/><circle cx="105" cy="63" r="34"/><circle cx="105" cy="63" r="28" fill="var(--bk)"/>
+ <g stroke="var(--pg)" stroke-width="1.2"><path id="blade" d="M88 42L114 57L114 68"/><use href="#blade" transform="rotate(60 105 63)"/><use href="#blade" transform="rotate(120 105 63)"/><use href="#blade" transform="rotate(180 105 63)"/><use href="#blade" transform="rotate(240 105 63)"/><use href="#blade" transform="rotate(300 105 63)"/></g>
+ <circle cx="53" cy="40" r="3.2" fill="var(--rd)" stroke="none"/></g>
+</svg>
+<button class="jumpCV"><small><span data-p="stamp"></span> / CV</small>完整简历 <span>↗</span></button>
+</div></div>
+<div class="story">
+<h2></h2>
+<div class="photoBox">
+<button class="printpic" type="button" aria-label="切换主图黑白与彩色" aria-pressed="false" title="点击切换黑白与彩色"><img data-pic alt=""><img class="underprint" alt=""></button>
+<div class="darkslide" hidden><img data-night alt="夜间暗房"><img data-day alt="白天工作台"><div class="handle"><span>↔</span></div><input aria-label="拖动切换白天和暗房" type="range" min="0" max="100" value="52"></div>
+</div>
+<div class="byline"><span data-p="legend"></span><button class="swap">看工作室昼夜 ↔</button></div>
+</div>
+</div>
+<div class="flowText"><div class="motionLine"><div><span data-p="section"></span><span class="star">✦</span><span data-p="slogan"></span><span class="star">✦</span><span data-p="section"></span><span class="star">✦</span><span data-p="slogan"></span><span class="star">✦</span><span data-p="section"></span><span class="star">✦</span><span data-p="slogan"></span><span class="star">✦</span></div><div aria-hidden="true"><span data-p="section"></span><span class="star">✦</span><span data-p="slogan"></span><span class="star">✦</span><span data-p="section"></span><span class="star">✦</span><span data-p="slogan"></span><span class="star">✦</span><span data-p="section"></span><span class="star">✦</span><span data-p="slogan"></span><span class="star">✦</span></div></div></div>
+<div class="notes">
+<button data-open="design"><div class="drawing"><img alt=""></div><small>01 / DESIGN ↗</small><b data-p="design"></b></button>
+<div class="columns"></div>
+<button data-open="photo"><div class="negative"><img alt=""></div><small>02 / PHOTO ↗</small><b data-p="photo"></b></button>
+</div>
+<div class="letter"><div data-p="letter"></div><span id="address" data-p="contact"></span><button data-copy>复制联系方式 ↗</button></div>
+<div class="endline"><span data-p="foot"></span><span>JIN’S STUDIO &ensp; / &ensp; 01</span></div>
+</div>
+</div></article></div>
 <div id=error hidden style="position:fixed;top:35%;left:10%;right:10%;text-align:center">浏览器未能启动 WebGL，请用开启硬件加速的 Chrome 或 Edge 打开。<br><button onclick="openWork('design')">查看设计</button><button onclick="openWork('photo')">查看摄影</button></div>
 <!-- The MIT License
 
@@ -164,19 +499,372 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
  -->
-<noscript>请启用 JavaScript 后刷新，以使用交互功能。</noscript><script>var profileV4={"name": "金城昊", "year": "2026", "intro": "白天，在工作室做产品设计。\n入夜，在暗房里看我的摄影作品。", "bio": "我是产品设计专业的大四学生，正在寻找毕业实习机会。\n\n我喜欢把想法做成拿得起来的东西。从建模、3D 打印到给样件喷涂，每一次试装都会让我重新考虑结构、比例和手感。\n\n从大一开始，我也常带着相机出门。工作室里的一张桌子用来做模型，入夜后，它就成了看照片的地方。", "contact": "", "season": 2, "mode": 0, "design": "家庭厨余堆肥机 · 从试配到组装", "photo": "舞台内外与街头日常", "photos": [{"src": "Jin-Studio-Web/photos0.jpg", "title": "台下"}, {"src": "Jin-Studio-Web/photos1.jpg", "title": "帷幕之外"}, {"src": "Jin-Studio-Web/photos2.jpg", "title": "观众席"}, {"src": "Jin-Studio-Web/photos3.jpg", "title": "帘下"}, {"src": "Jin-Studio-Web/photos4.jpg", "title": "街角"}], "pages": [{"src": "Jin-Studio-Web/pages0.jpg", "title": "展示样机方案"}, {"src": "Jin-Studio-Web/pages1.jpg", "title": "零件试配"}, {"src": "Jin-Studio-Web/pages2.jpg", "title": "五金清单"}, {"src": "Jin-Studio-Web/pages3.jpg", "title": "装配过程 I"}, {"src": "Jin-Studio-Web/pages4.jpg", "title": "装配过程 II"}, {"src": "Jin-Studio-Web/pages5.jpg", "title": "装配过程 III"}, {"src": "Jin-Studio-Web/pages6.jpg", "title": "装配过程 IV"}, {"src": "Jin-Studio-Web/pages7.jpg", "title": "定位纸样"}, {"src": "Jin-Studio-Web/pages8.jpg", "title": "打印分盘"}]};
+<noscript>请启用 JavaScript 后刷新，以使用交互功能。</noscript><script>var profileV4={"noPhoto":false,"noDesign":false,"name":"金城昊","year":"2026","intro":"白天，在工作室做产品设计。\n入夜，在暗房里看我的摄影作品。","bio":"我是产品设计专业的大四学生，正在寻找毕业实习机会。\n\n我喜欢把想法做成拿得起来的东西。从建模、3D 打印到给样件喷涂，每一次试装都会让我重新考虑结构、比例和手感。\n\n从大一开始，我也常带着相机出门。工作室里的一张桌子用来做模型，入夜后，它就成了看照片的地方。","contact":"1936278367@qq.com","design":"家庭厨余堆肥机 · 从试配到组装","photo":"我镜头下的世界","mode":0,"entrance":0,"season":3,"folio":"Portfolio","photos":[{"title":"2026_06_15_07_17_04_IMG_4540","src":"jin-photos0.jpg?v=my5j7c7g"},{"title":"2025_08_25_21_41_32_IMG_0331","src":"jin-photos1.jpg?v=my5j7c7g"},{"title":"2026_01_09_19_01_32_IMG_0256","src":"jin-photos2.jpg?v=my5j7c7g"},{"title":"2026_03_21_17_34_09_IMG_0322","src":"jin-photos3.jpg?v=my5j7c7g"},{"title":"2026_04_02_15_08_12_IMG_0555","src":"jin-photos4.jpg?v=my5j7c7g"},{"title":"2026_04_19_20_03_34_IMG_0755","src":"jin-photos5.jpg?v=my5j7c7g"},{"title":"2026_06_19_16_05_48_IMG_1539","src":"jin-photos6.jpg?v=my5j7c7g"},{"title":"2026_07_07_21_58_34_IMG_1721","src":"jin-photos7.jpg?v=my5j7c7g"},{"title":"2026_07_07_22_02_55_IMG_1728","src":"jin-photos8.jpg?v=my5j7c7g"},{"title":"2026_07_25_17_32_51_IMG_1983","src":"jin-photos9.jpg?v=my5j7c7g"},{"title":"2026_07_25_17_32_55_IMG_1985","src":"jin-photos10.jpg?v=my5j7c7g"},{"title":"2026_09_25_18_20_56_IMG_3095","src":"jin-photos11.jpg?v=my5j7c7g"}],"pages":[{"title":"展示样机方案","src":"jin-pages0.jpg?v=my5j7c7g"},{"title":"零件试配","src":"jin-pages1.jpg?v=my5j7c7g"},{"title":"五金清单","src":"jin-pages2.jpg?v=my5j7c7g"},{"title":"装配过程 I","src":"jin-pages3.jpg?v=my5j7c7g"},{"title":"装配过程 II","src":"jin-pages4.jpg?v=my5j7c7g"},{"title":"装配过程 III","src":"jin-pages5.jpg?v=my5j7c7g"},{"title":"装配过程 IV","src":"jin-pages6.jpg?v=my5j7c7g"},{"title":"定位纸样","src":"jin-pages7.jpg?v=my5j7c7g"},{"title":"打印分盘","src":"jin-pages8.jpg?v=my5j7c7g"}],"modelCover":true,"cv":{"job":"产品设计 · 摄影·毕业实习","info":"1936278367@qq.com","img":"jin-cv.jpg?v=my5j7c7g","x":50,"y":35,"summary":"产品设计专业出身，具有一定的设计方面知识储备，曾经有参与商业设计的经历;热爱摄影，对商业摄影有深入的理解，具有多次商业拍摄经历，积累了丰富的经验，我喜欢把想法做成可以拿在手里的模型，画出结构、打印零件，再通过一次次试装调整比例和手感。我相信不论是设计或是摄影都不仅仅是视觉上的美观，更是能够有效传达信息、引发共鸣的桥梁。期待与更多志同道合的伙伴合作，共同创造出更有价值的作品!","sections":[{"label":"教育背景","en":"EDUCATION","items":[{"title":"浙江师范大学行知学院","sub":"全日制本科·产品设计·大四","time":"","text":"荣誉与奖项：\n米兰设计周——中国高校设计学科师生优秀作品省赛三等奖\n“八婺光影·青春视界“2025年金华市大学生电影季微视频(微电影)作品征集大赛二等奖\n“八婺光影·青春视界“2025年金华市大学生电影季微视频(微电影)作品征集大赛三等奖"}]},{"label":"项目经历","en":"PROJECTS","items":[{"title":"活动摄影拍摄","sub":"拍摄摄影师","time":"","text":"工作内容:跟随活动团队进行户外或室内活动拍摄，长期跟拍活动内容。\n项目经验:完整记录团队活动，最终梳理年度活动\n流程视频。"},{"title":"非遗纪录片拍摄","sub":"纪录片拍摄副机位","time":"","text":"参与非遗纪录片拍摄项目，记录金华非遗黑陶制作全流程，并完成副机位拍摄任务，后期辅助制作纪录片内容。"}]},{"label":"专业技能","en":"SKILLS","items":[{"title":"剪辑调色软件工具","sub":"","time":"","text":"熟练使用Light Room、DaVinci Resolve、剪映等调色剪辑软件能够独立完成基础剪辑调色选片等流程。"},{"title":"AI 工具与实战","sub":"","time":"","text":"熟练使用 Claude、ChatGPT、Gemini 及 Antigravity、Codex 快速搭建可交互原型（Vibe Coding）；具备 Prompt 编写、Bad Case 排查与评估迭代经验，能结合大模型搭建自动化内容处理工作流。"},{"title":"建模工具","sub":"","time":"","text":"熟练使用 Blender、Rino等建模软件，可以独立完成基础模型构建。"},{"title":"产品与运营","sub":"","time":"","text":"需求调研与竞品分析、PRD 撰写与流程/原型设计（熟练使用 Axure、墨刀）、内容分级筛选与分发策略、种子用户反馈收集与社群维护、活动执行与基础数据复盘。"}]},{"label":"其他经历","en":"Other Experience","items":[{"title":"摄影方面作品多次入选徕卡LFI与VOGUE 等摄影期刊","sub":"","time":"","text":"PhotoVogue  &  Leica LFI & MAG-B PHOTOS & 500px"},{"title":"","sub":"","time":"","text":""},{"title":"视觉中国500px 20张签约直通","sub":"","time":"","text":"视觉中国500px签约摄影师"}]}]},"paper":{"mast":"JIN CHENGHAO","issue":"VOL. 01","section":"白天做模型，入夜看照片。","headline":"Between the\nWORKBENCH\n& THE DARKROOM","legend":"金城昊","stamp":"JIN","slogan":"DESIGN IN DAYLIGHT, PRINT AFTER DARK","letter":"WRITE ME","foot":"金城昊个人作品集　·　设计与摄影","shot":1,"src":"jin-portrait.jpg?v=my5j7c7g","x":38,"y":23,"color":false,"tag1":"DESIGN","title1":"产品设计","desc1":"从厨房到阳台，琢磨一把咖啡渣还能去哪儿。","tag2":"MODEL","title2":"动手试装","desc2":"把零件打出来，拿在手里试一试，才知道哪里差半毫米。","tag3":"STREET","title3":"街头摄影","desc3":"戏台上锣鼓正响，我常把镜头转向台下。","tag4":"MINIATURE","title4":"微缩世界","desc4":"给一辆 1∶64 的小车打光，在桌面上拍出公路的感觉。","pic":54,"height":65,"width":930,"body":100,"head":94,"space":107}};
 (function(){
 var q=function(id){return document.getElementById(id)},cover=q('cover'),dialog=q('dialog'),mode=0,idx=0,section='',loading=false,original,failed=false;
+// One entrance per click. The cover keeps moving while the renderer is prepared underneath.
+const take=(()=>{
+ const root=q('jinLens'),iris=q('iris'),plate=cover.querySelector('.plate'),skip=q('takeSkip')
+ const ease='cubic-bezier(.32,.015,.16,1)',media=window.matchMedia('(prefers-reduced-motion: reduce)')
+ const speed=profileV4.entrance===1?.62:1
+ let effects=[],flight=null,waiting=0,safety=0,raf=0,started=0,skipped=false,primed=false
+ function animate(el,frames,time,delay=0,timing=ease){
+   const a=el.animate(frames,{duration:time*speed,delay:delay*speed,easing:timing,fill:'both'})
+   effects.push(a);return a
+ }
+ function aperture(amount,turn){
+   // The inner octagon and each tangent stay joined at every radius.
+   const r=Math.max(0,amount)*724,s=r*Math.tan(Math.PI/8)
+   const u=(r+860)*Math.SQRT1_2,v=(860-r)*Math.SQRT1_2
+   const edge='M'+r+' '+(-s)+'L'+u+' '+v
+   q('leafBody').setAttribute('d',edge+'L'+r+' 860Z')
+   q('leafRim').setAttribute('d',edge+'M'+r+' '+(-s)+'V'+s)
+   q('irisLeaves').setAttribute('transform','rotate('+turn+')')
+ }
+ function clearCover(){
+   for(const a of effects)a.cancel()
+   effects=[];cover.classList.remove('focusing')
+   cover.inert=cover.hidden||!dialog.hidden
+ }
+ function cleanup(){
+   cancelAnimationFrame(raf);clearTimeout(waiting);clearTimeout(safety)
+   clearCover();root.hidden=true
+   iris.setAttribute('hidden','')
+   q('takeWait').textContent='';flight=null;primed=false
+ }
+ function reveal(){
+   if(!flight||flight.shown)return
+   flight.shown=true
+   cover.hidden=true
+   flight.open(skipped,speed)
+ }
+ function finish(jump){
+   if(!flight)return
+   if(jump)skipped=true
+   const f=flight
+   try{reveal()}finally{cleanup();f.unlock(skipped);skipped=false}
+ }
+ function bypass(){
+   if(root.hidden)return
+   if(flight){finish(true);return}
+   skipped=true;cleanup()
+   if(!cover.hidden&&!section)q('enter').focus({preventScroll:true})
+ }
+ function begin(){
+   if(primed)return true
+   if(skipped||profileV4.entrance===2||media.matches||!plate.animate||!window.DOMMatrix||!document.body.getAnimations)return false
+   try{
+    const night=cover.classList.contains('dim')
+    root.classList.toggle('lowlight',night)
+    q('takeId').textContent=night?'FRAME 02':'FRAME 01'
+    q('takeMode').textContent=night?'DARKROOM':'STUDIO'
+    started=performance.now();primed=true
+    root.hidden=false;iris.setAttribute('hidden','')
+    const rect=plate.getBoundingClientRect(),m=new DOMMatrix(getComputedStyle(plate).transform==='none'?undefined:getComputedStyle(plate).transform)
+    const dx=innerWidth*.5-rect.left-rect.width/2,dy=innerHeight*.5-rect.top-rect.height/2
+    const z=Math.max(1.065,Math.min(2.1,innerWidth*1.12/rect.width,innerHeight*.93/rect.height))
+    const pose=(fraction,zoom)=>'translate('+(m.e+dx*fraction)+'px,'+(m.f+dy*fraction)+'px) scale('+zoom+')'
+    const stacked=getComputedStyle(plate).position==='relative'
+    cover.inert=true;cover.classList.add('focusing')
+    for(const [el,dx,dy,delay] of [['.cTop',0,-24,0],['.cIndex',0,34,12],['.cCopy',stacked?0:-68,stacked?-32:0,28]]){
+     const items=stacked&&el==='.cCopy'?cover.querySelectorAll('.cCopy>*'):[cover.querySelector(el)]
+     for(const item of items)animate(item,[{opacity:1,transform:'translate(0,0)'},{opacity:0,transform:'translate('+dx+'px,'+dy+'px)'}],355,delay)
+    }
+    animate(plate,[{transform:pose(0,1)},{transform:pose(1,z)}],850,5)
+    animate(plate.querySelector('.takeFinder'),[{opacity:0,transform:'scale(1.12)'},{opacity:1,offset:.55,transform:'scale(.98)'},{opacity:.89,transform:'scale(1)'}],545,158,'cubic-bezier(.32,.04,.26,1)')
+    animate(plate.querySelector('.takeFinder svg'),[{transform:'translate(-50%,-50%) scale(1.38)',opacity:0},{transform:'translate(-50%,-50%) scale(.9)',opacity:1,offset:.65},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],320,378)
+    animate(root.querySelector('.takeReadout'),[{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],330,235)
+    animate(root.querySelector('.takeMeter u'),[{transform:'translateX(-49px)'},{transform:'translateX(13px)',offset:.58},{transform:'translateX(0)'}],470,242,'ease-in-out')
+    animate(skip,[{opacity:0},{opacity:1}],170,135)
+    skip.focus({preventScroll:true})
+    waiting=setTimeout(()=>{if(primed&&!flight)q('takeWait').textContent='正在布置工作室…'},1500)
+    safety=setTimeout(bypass,6500)
+    return true
+   }catch(_){cleanup();return false}
+ }
+ function play(open,unlock,canMove,prime,failed){
+   if(!canMove||!primed||skipped||media.matches){
+    cleanup();skipped=false
+    try{open(true,speed)}finally{unlock(true)}
+    return
+   }
+   flight={open,unlock,shown:false};clearTimeout(waiting);clearTimeout(safety)
+   q('takeWait').textContent=''
+   safety=setTimeout(()=>finish(true),4300)
+   let closeAt=0
+   function prepare(){
+    if(!flight)return
+    try{prime()}catch(err){cleanup();failed(err);return}
+    closeAt=Math.max(started+743*speed,performance.now()+80)
+    raf=requestAnimationFrame(expose)
+   }
+   function expose(t){
+    if(!flight)return
+    if(t<closeAt){raf=requestAnimationFrame(expose);return}
+    const tick=(t-closeAt)/speed
+    const easeInOut=x=>.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,x)))
+    const closing=1-easeInOut(tick/255)
+    try{
+     if(iris.hasAttribute('hidden')){
+       iris.removeAttribute('hidden')
+       animate(skip,[{opacity:1},{opacity:0}],158)
+     }
+     if(tick<255)aperture(closing,26*(1-closing))
+     else{
+       const opening=easeInOut((tick-280)/374)
+       aperture(opening,26+24*opening)
+       if(!flight.shown)reveal()
+       if(tick>=654){finish(false);return}
+     }
+     raf=requestAnimationFrame(expose)
+    }catch(_){finish(true)}
+   }
+   waiting=setTimeout(()=>{if(flight)raf=requestAnimationFrame(prepare)},delay(405))
+ }
+ function delay(ms){return primed?Math.max(0,started+ms*speed-performance.now()):0}
+ skip.onclick=bypass
+ window.addEventListener('keydown',ev=>{
+   if(!primed)return
+   if(ev.key==='Tab'){ev.preventDefault();skip.focus({preventScroll:true})}
+   if(['Escape','Enter',' '].includes(ev.key)&&!ev.repeat){ev.preventDefault();bypass()}
+   ev.stopImmediatePropagation()
+ },true)
+ window.addEventListener('resize',()=>{if(primed&&flight)finish(true)})
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&primed)bypass()})
+ return {begin,play,delay,get active(){return primed},stop(){cleanup();skipped=false}}
+})()
 function state(t){q('entryname').textContent=t}
 function label(){state(mode?'进入 3D 暗房':'进入 3D 工作室')}
 window.previewMode=function(i){
  mode=i;cover.classList.toggle('dim',!!i);q('sunny').setAttribute('aria-pressed',!i);q('midnight').setAttribute('aria-pressed',!!i);if(!loading)label()
 }
+window.previewMode(profileV4.mode);
+function showCV(root,p){
+ const doc=p.cv
+ const add=(par,kind,cls,value)=>{
+  let item=document.createElement(kind);item.className=cls
+  if(value!=null)item.textContent=value
+  par.append(item);return item
+ }
+ root.replaceChildren()
+ const page=add(root,'div','cvSheet')
+ const fol=add(page,'div','cvFolio')
+ add(fol,'span','','JIN’S STUDIO  /  CURRICULUM VITAE')
+ add(fol,'span','',p.year)
+ const top=add(page,'div','cvTop'),block=add(top,'div','cvName')
+ add(block,'h2','',p.name)
+ add(block,'div','roman',p.paper.mast)
+ if(doc.job)add(block,'div','cvJob',doc.job)
+ if(doc.info)add(block,'div','cvInfo',doc.info)
+ if(doc.img){
+  let picture=add(top,'img','cvFace')
+  picture.src=doc.img;picture.alt=p.name+'的简历照片';picture.style.objectPosition=doc.x+'% '+doc.y+'%'
+ }
+ if(doc.summary.trim())add(page,'div','cvIntro',doc.summary)
+ let i=0
+ for(let s of doc.sections){
+  const entries=s.items.filter(o=>[o.title,o.time,o.text,o.sub].some(x=>x.trim()))
+  if(!entries.length)continue
+  let group=add(page,'div','cvGroup')
+  group.dataset.sec=doc.sections.indexOf(s)
+  let tag=add(group,'div','cvTag')
+  add(tag,'span','',String(++i).padStart(2,'0')+' / '+s.en)
+  add(tag,'h3','',s.label)
+  let body=add(group,'div','cvList')
+  for(let o of entries){
+   let entry=add(body,'div','cvEntry')
+   if(o.time||o.title){
+    let row=add(entry,'div','cvEntryHead')
+    add(row,'b','',o.title)
+    if(o.time)add(row,'span','',o.time)
+   }
+   if(o.sub)add(entry,'div','cvSub',o.sub)
+   if(o.text)add(entry,'div','cvText',o.text)
+  }
+ }
+ let end=add(page,'div','cvEnd')
+ add(end,'span','',p.name+'  /  '+p.paper.mast)
+ add(end,'span','','◆')
+}
+function paperTouch(container,p,go){
+ const sheet=container.querySelector('.gazette'),box=sheet.querySelector('.printpic')
+ const a=p.paper, v=sheet.style
+ v.setProperty('--sheet',a.width+'px');v.setProperty('--story',a.pic+'%')
+ v.setProperty('--picH',a.height/100);v.setProperty('--bodyK',a.body/100)
+ v.setProperty('--headK',a.head/100);v.setProperty('--gut',a.space/100)
+ sheet.querySelector('.jumpCV').onclick=()=>go('cv')
+ const colorImg=box.querySelector('.underprint'),base=box.querySelector('[data-pic]')
+ if(colorImg.getAttribute('src')!==base.getAttribute('src'))colorImg.src=base.getAttribute('src')
+ colorImg.style.objectPosition=base.style.objectPosition
+ function toggleColor(){
+  box.classList.toggle('pinned')
+  box.setAttribute('aria-pressed',box.classList.contains('pinned')?'true':'false')
+ }
+ box.onclick=toggleColor
+ box.onpointermove=e=>{
+  if(e.pointerType==='touch')return
+  const rect=box.getBoundingClientRect()
+  box.style.setProperty('--mx',(e.clientX-rect.left)/rect.width*100+'%')
+  box.style.setProperty('--my',(e.clientY-rect.top)/rect.height*100+'%')
+ }
+ for(const el of sheet.querySelectorAll('[data-open],.jumpCV')){
+  el.onpointermove=e=>{
+   if(e.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+   const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5
+   el.style.setProperty('--ry',x*7+'deg');el.style.setProperty('--rx',y*-6+'deg')
+  }
+  el.onpointerleave=()=>{el.style.removeProperty('--rx');el.style.removeProperty('--ry')}
+ }
+}
+
+function renderPaper(container,p,go){
+ const paper=p.paper
+ const fields={...paper,name:p.name,bio:p.bio,year:p.year,contact:p.contact,design:p.design,photo:p.photo}
+ const q=s=>container.querySelector(s)
+ container.querySelectorAll('[data-p]').forEach(node=>{
+  const val=fields[node.dataset.p]||''
+  if(node.textContent!==val)node.textContent=val
+  
+ })
+ const image=q('[data-pic]'),shot=p.photos[Math.min(p.photos.length-1,paper.shot)]
+ let url=paper.src||shot.src
+ if(image.getAttribute('src')!==url)image.src=url
+ image.alt=paper.legend||(paper.src?p.name:shot.title)
+ image.style.objectPosition=paper.x+'% '+paper.y+'%'
+ q('.printpic').classList.toggle('natural',!!paper.color)
+ paperTouch(container,p,go)
+ const heading=q('.story h2')
+ if(heading.getAttribute('aria-label')!==paper.headline){
+  const ns='http://www.w3.org/2000/svg',lines=paper.headline.split('\n').map(l=>l.trim()).filter(Boolean)
+  heading.setAttribute('aria-label',paper.headline)
+  heading.replaceChildren()
+  lines.forEach((line,i)=>{
+   const svg=document.createElementNS(ns,'svg'),tx=document.createElementNS(ns,'text')
+   const latin=/^[\x00-\x7F’‘“”·—–]+$/.test(line),italic=i===0&&lines.length>1
+   const sz=Math.min(i===1||lines.length===1?118:italic?90:73,Math.max(46,Math.round(1420/(line.length*(latin?1:1.6)))))
+   const y=latin?.84:.99
+   svg.setAttribute('viewBox','0 0 800 '+Math.round(sz*(latin?(italic?1.07:1):1.2)))
+   const width=Math.min(786,line.length*sz*(latin?.89:1.3))
+   tx.setAttribute('x','6');tx.setAttribute('y',String(Math.round(sz*y)));tx.setAttribute('font-size',String(sz))
+   tx.setAttribute('font-weight',italic?'400':'900');tx.setAttribute('font-style',italic?'italic':'normal')
+   tx.setAttribute('textLength',String(width));tx.setAttribute('lengthAdjust','spacingAndGlyphs')
+   tx.textContent=line;svg.append(tx);heading.append(svg)
+  })
+ }
+ const slide=q('.darkslide'),sw=q('.swap'),control=slide.querySelector('input')
+ function range(){slide.style.setProperty('--pos',control.value+'%');control.setAttribute('aria-valuetext','白天占 '+control.value+'%')}
+ control.oninput=range
+ range()
+ function showSlide(on){
+  slide.hidden=!on;q('.printpic').hidden=on
+  q('.byline span').textContent=on?'拖动分界线，切换工作室的白天与夜晚':paper.legend
+  sw.textContent=on?'返回照片 ↩':'看工作室昼夜 ↔'
+  sw.setAttribute('aria-expanded',String(on))
+  if(on){
+   for(const k of ['day','night']){
+    const img=q('[data-'+k+']'),source=p[k]||(typeof initial!=='undefined'?initial[k]:null)||document.getElementById(k==='day'?'studioDay':'studioNight').getAttribute('src')
+    if(img.getAttribute('src')!==source)img.src=source
+   }
+  }
+ }
+ showSlide(!slide.hidden)
+ sw.onclick=()=>showSlide(slide.hidden)
+ q('.drawing').classList.toggle('tech',!!p.modelCover||(typeof initial!=='undefined'&&p.pages[0].src===initial.pages[0].src))
+
+ q('.letter').hidden=!p.contact.trim()
+ const cols=q('.columns')
+ cols.replaceChildren()
+ for(let i=1;i<=4;i++){
+  const col=document.createElement('div')
+  for(let [tag,key] of [['em','tag'],['b','title'],['span','desc']]){
+   let part=document.createElement(tag)
+   part.textContent=(key==='tag'?'0'+i+' / ':'')+paper[key+i]
+   col.appendChild(part)
+  }
+  cols.appendChild(col)
+ }
+ for(let key of ['design','photo']){
+  const button=q('[data-open='+key+']'),thumb=button.querySelector('img')
+  const path=(key==='design'?p.pages:p.photos)[0].src
+  if(thumb.getAttribute('src')!==path)thumb.src=path
+  button.onclick=()=>go(key)
+ }
+ const copy=q('[data-copy]')
+ copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(p.contact);copy.textContent='已复制 ✓'}
+  catch{
+   let range=document.createRange(),sel=window.getSelection()
+   range.selectNodeContents(q('#address'));sel.removeAllRanges();sel.addRange(range);copy.textContent='请手动复制'
+  }
+  setTimeout(()=>copy.textContent='复制联系方式 ↗',2000)
+ }
+}
+
+var panel=q('intro')
+const cvRoot=q('cvRoot'),cvNav=q('cvNav'),bar9=q('readTrack'),cvLaunch=q('cvLaunch')
+let readingCV=false,rememberTop=0,fromCV=null
+function readProgress(){
+ const sc=readingCV?cvRoot:panel
+ const total=sc.scrollHeight-sc.clientHeight
+ bar9.style.transform='scaleX('+(total>0?Math.min(1,Math.max(0,sc.scrollTop/total)):1)+')'
+}
+function openCV(){
+ if(readingCV)return
+ rememberTop=panel.scrollTop;fromCV=document.activeElement
+ if(!cvRoot.firstChild)showCV(cvRoot,profileV4)
+ readingCV=true
+ dialog.classList.add('resumeOn')
+ cvRoot.hidden=false;cvNav.hidden=false;cvRoot.scrollTop=0
+ q('backPaper').focus({preventScroll:true})
+ readProgress()
+}
+function backCV(restore=true){
+ if(!readingCV)return
+ readingCV=false
+ dialog.classList.remove('resumeOn')
+ cvRoot.hidden=true;cvNav.hidden=true
+ if(restore){
+  panel.scrollTop=rememberTop
+  ;(fromCV&&dialog.contains(fromCV)?fromCV:cvLaunch).focus({preventScroll:true})
+  readProgress()
+ }
+}
+cvLaunch.onclick=openCV
+q('backPaper').onclick=()=>backCV()
+q('printCV').onclick=()=>window.print()
+panel.addEventListener('scroll',readProgress,{passive:true})
+cvRoot.addEventListener('scroll',readProgress,{passive:true})
+window.addEventListener('resize',readProgress)
+window.addEventListener('keydown',e=>{
+ if(readingCV&&e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();backCV()}
+ if(!dialog.hidden&&!panel.hidden&&e.key==='Tab'){
+  const steps=[...dialog.querySelectorAll('button,input[type=range]')].filter(n=>n.getClientRects().length&&!n.disabled)
+  let i=steps.indexOf(document.activeElement)
+  if(steps.length){e.preventDefault();e.stopImmediatePropagation();steps[(i+(e.shiftKey?-1:1)+steps.length)%steps.length].focus()}
+ }
+},true)
+
+function paperMode(){
+ const active=!dialog.hidden&&!panel.hidden
+ dialog.classList.toggle('press',active)
+ if(!active){backCV(false);return}
+ dialog.style.setProperty('--sheet',profileV4.paper.width+'px')
+ if(active){
+   if(!panel.dataset.ready){
+     renderPaper(panel,profileV4,function(key){if(key==='cv')openCV();else window.openWork(key)})
+     panel.dataset.ready='1'
+   }
+   panel.scrollTop=0;readProgress()
+ }
+}
+const watchPaper=new MutationObserver(paperMode)
+watchPaper.observe(dialog,{attributes:true,attributeFilter:['hidden']})
+watchPaper.observe(panel,{attributes:true,attributeFilter:['hidden']})
 function paint(){
  var photo=section==='photo',about=section==='about',list=photo?profileV4.photos:profileV4.pages
- q('intro').hidden=!about;q('gallery').hidden=about;dialog.classList.toggle('dark',photo)
+ q('gallery').classList.toggle('empty',!!(photo?profileV4.noPhoto:profileV4.noDesign));q('intro').hidden=!about;q('gallery').hidden=about;dialog.classList.toggle('dark',photo)
  q('caption').textContent=about?profileV4.name+' / ABOUT':photo?profileV4.photo:profileV4.design
- if(about)return
+ if(about){paperMode();return}
  idx=(idx+list.length)%list.length
  q('image').className='';q('image').src=list[idx].src;q('image').alt=list[idx].title
  q('detail').textContent=list[idx].title;q('page').textContent=(idx+1)+' / '+list.length;q('view').scrollTop=0
@@ -191,35 +879,48 @@ window.quit=function(){section='';dialog.hidden=true;cover.inert=false;if(origin
 function keys(e){
  if(!section)return
  if(e.key==='Escape')window.quit()
+ else if(section==='about')return
  else if(e.key==='ArrowLeft')window.next(-1)
  else if(e.key==='ArrowRight')window.next(1)
 }
 window.addEventListener('keydown',keys)
 q('aboutText').textContent=profileV4.bio;q('address').textContent=profileV4.contact
 function error(err){
- console.error(err);loading=false;failed=true;state('重试 3D 工作室')
- q('notice').hidden=false
+ take.stop();loading=false;failed=!!window.buildStudio
+ console.error(err);state('重试 3D 工作室');q('notice').hidden=false
 }
 function run(){
- if(section){loading=false;label();return}
+ if(section){take.stop();loading=false;label();return}
  state('正在布置工作室…')
  setTimeout(function(){
- if(section){loading=false;label();return}
- try{
- q('notice').hidden=true;var api=window.buildStudio(profileV4,mode)
- window.removeEventListener('keydown',keys)
- Object.assign(window,api);api.enterRoom()
- }catch(err){error(err)}
- },60)
+   if(section){take.stop();loading=false;label();return}
+   try{
+    const api=window.buildStudio(profileV4,mode,take)
+    api.enterRoom()
+    window.removeEventListener('keydown',keys)
+    loading=false;Object.assign(window,api)
+   }catch(err){error(err)}
+ },take.delay(262))
 }
 window.enterRoom=function(){
- if(loading)return
- if(failed){location.href=location.pathname+'?cpu=1&retry='+Date.now();return}
- loading=true;state('正在加载 3D…')
- var script=document.createElement('script')
- script.src='./studio-r6.js';script.onload=function(){if(window.buildStudio)run();else error('3D 脚本不完整')};script.onerror=function(){error('3D 文件下载失败')}
- document.head.appendChild(script)
- setTimeout(function(){if(loading&&!window.buildStudio){state('仍在加载，可先看作品');q('notice').hidden=false}},15000)
+ if(loading||section)return
+ if(failed){
+  if(location.protocol==='blob:'){location.reload();return}
+  const retry=new URL(location.href);retry.searchParams.set('cpu','1');retry.searchParams.set('retry',Date.now());location.replace(retry.href);return
+ }
+ loading=true;q('notice').hidden=true;take.begin();state('正在加载 3D…')
+ if(window.buildStudio){run();return}
+ const script=document.createElement('script')
+ function stopScript(){
+   clearTimeout(deadline);script.onerror=script.onload=null;script.remove()
+ }
+ const deadline=setTimeout(function(){
+   stopScript();error('工作室加载超时')
+ },25000)
+ script.onload=function(){stopScript();if(window.buildStudio)run();else error('3D 脚本不完整')}
+ script.onerror=function(){stopScript();error('3D 文件下载失败')}
+ try{script.src='./studio-r11.js';document.head.appendChild(script)}catch(err){stopScript();error(err)}
 }
+if(['#about','#resume'].includes(location.hash)){window.openWork('about');if(location.hash==='#resume')openCV()}
 })();
 </script></html>
