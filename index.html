@@ -367,11 +367,231 @@ article{padding:3vh 3vw;background:#faf9f3;color:#21231e;width:min(60%,940px);he
 #gallery.empty #detail{font-size:16px}
 @media(max-width:820px) and (orientation:portrait),(max-width:675px){#cover .cCopy p{max-width:100%}}
 </style>
+<style>#cover .cLab{font-weight:600;font-size:14px;gap:7px;display:flex;align-items:center}
+#cover .cLab:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--hot)}
+#cover .cLab:hover{color:var(--hot)}
+#dialog #showLab{display:none}
+#dialog.dark:not(.press) #showLab{display:block;color:#f7b589;border-color:#c3805488}
+#lab15{
+ --hot:#ff865a;--fg:#f1ede4;--dull:#a9a69f;--edge:#f5efdd25;--mono:'SFMono-Regular',Consolas,'Courier New',monospace;
+ color-scheme:dark;isolation:isolate;margin:0;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;position:fixed;inset:0;border:none;
+ background:radial-gradient(ellipse at 50% 39%,#272825 0%,#171816 51%,#0e0f0f 97%);color:var(--fg);padding:0;
+ font:14px/1.45 Arial,'PingFang SC','Microsoft YaHei',sans-serif;overflow:hidden;z-index:9999;
+}
+#lab15[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;animation:openLab .27s ease-out}
+#lab15::backdrop{background:#101110}
+#lab15 *{box-sizing:border-box}
+#lab15 button,#lab15 select{color:var(--fg);background:#ffffff08;border:1px solid var(--edge);border-radius:6px;font:500 13px/1.25 Arial,'Microsoft YaHei',sans-serif;letter-spacing:.015em;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:background .18s,border-color .18s,color .18s;flex:none;touch-action:manipulation}
+#lab15 select{background:#222;color:#f8efe2;max-width:min(220px,55vw)}
+#lab15 button:disabled{opacity:.35;cursor:default}
+#lab15 button:not(:disabled):hover{background:#ffffff18;border-color:#fff6}
+#lab15 button.lbright{background:var(--hot);color:#24170e;border-color:transparent;font-weight:600}
+#lab15 button.lbright:hover{background:#ffac82}
+#lab15 button.lchosen{color:var(--hot);border-color:#ff865aa3}
+#lab15 :focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+#lab15 svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#lab15 img{display:block;object-fit:contain;user-select:none;-webkit-user-drag:none;max-width:100%;max-height:100%}
+#lab15 .ltop{display:flex;align-items:center;justify-content:space-between;height:clamp(60px,9vh,84px);gap:18px;padding:0 3%;border-bottom:1px solid var(--edge);background:#121311}
+#lab15 .lword{font:bold 16px/1 Arial;letter-spacing:-.05em;white-space:nowrap}
+#lab15 .lword em{color:var(--hot)}
+#lab15 .ltabs{display:flex;align-items:stretch;height:100%;gap:clamp(0px,1.05vw,20px);overflow:auto;scrollbar-width:none}
+#lab15 .ltabs button{border:0;border-radius:0;color:#b7b6af;padding:0 clamp(6px,.85vw,14px);background:none;position:relative}
+#lab15 .ltabs button:hover{color:#fff;background:#ffffff06}
+#lab15 .ltabs button[aria-pressed=true]{color:var(--hot);box-shadow:inset 0 -2px currentColor}
+#lab15 .lclose{background:transparent;border-radius:50%;padding:8px}
+#lab15 .lstage{position:relative;width:100%;height:100%;min-height:0;overflow:hidden;display:grid;place-items:center;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+#lab15 .lstage>div{min-width:0;min-height:0}
+#lab15 .ltools,#lab15 .ladmin{display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 3%;min-height:54px;flex-wrap:wrap}
+#lab15 .ltools{position:relative}
+#lab15 .ladmin{border-top:1px dashed #ebc69155;background:#29241d;min-height:0}
+#lab15 .ladmin button{color:#ffdaa2;padding:7px 12px}
+#lab15 .ladmin:empty{display:none}
+#lab15 .lmeta{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;border-top:1px solid var(--edge);padding:12px 3% max(12px,env(safe-area-inset-bottom));background:#101110}
+#lab15 .lmeta>div{min-width:0}
+#lab15 .lstatus,#lab15 .lhint{font-size:12px;color:var(--dull)}
+#lab15 .lhint{text-align:right}
+#lab15 .lstatus{color:var(--hot);font:11px/1.4 var(--mono);letter-spacing:.13em}
+#lab15 .ltitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;letter-spacing:.04em;margin-top:4px}
+#lab15 .larrows{display:flex;align-items:center;gap:14px}
+#lab15 .larrows button{padding:8px 13px}
+#lab15 .lcount{min-width:66px;font:14px var(--mono);letter-spacing:.045em;text-align:center}
+#lab15 .lalert{color:#f6d9be;background:#222e;padding:8px 14px;border-radius:6px;position:absolute;top:14%;left:50%;transform:translateX(-50%);z-index:8;text-align:center}
+#lab15 .lsmall{font:12px/1.4 var(--mono);letter-spacing:.06em;color:var(--dull)}
+#lab15 .lblank{color:var(--dull);padding:30px}
+#lab15 .lframe{position:absolute;inset:5% 6% 3%;display:grid;place-items:center;overflow:hidden;cursor:default}
+#lab15 .lframe img{width:100%;height:100%;position:absolute;inset:0;filter:none;object-fit:contain;transition:transform .32s,filter .18s}
+#lab15 .lfocus{position:relative;overflow:hidden;width:100%;height:100%;max-width:100%;max-height:100%}
+#lab15 .lfocus.lzoom{cursor:zoom-out;touch-action:none}
+#lab15 .lfocus.lzoom img{transform:scale(2.25)}
+#lab15 .lfocus.lzoom .lglass{display:none}
+#lab15 .lfilmhead{position:absolute;top:4%;left:4%;right:4%;display:flex;justify-content:space-between;align-items:center;color:#d4a46a;font:11px var(--mono);letter-spacing:.17em}
+#lab15 .lstage[data-screen=darkroom],#lab15 .lstage[data-screen=bath]{background:radial-gradient(ellipse at 50% 0%,#95271878,#3c140fd4 43%,#150e0e 83%)}
+#lab15 .llamp{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(28vw,25vh);height:10%;background:repeating-linear-gradient(#090807 0 3px,#40332d 4px,#171411 6px);box-shadow:0 9px 0 #161110,0 11px 0 #5d4334;border-radius:0 0 9px 9px;z-index:3}
+#lab15 .llamp:after{content:'';position:absolute;bottom:-15px;left:12%;width:76%;height:6px;border-radius:50%;background:#ff6540;box-shadow:0 6px 20px 6px #ff532b75}
+#lab15 .lbeam{position:absolute;top:10%;width:87%;height:87%;background:linear-gradient(#ffe6bcbc,#ffe8c127);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);opacity:0;mix-blend-mode:screen;pointer-events:none;z-index:2}
+#lab15 .leasel{position:absolute;inset:19% 9% 8%;display:grid;place-items:center;perspective:1250px}
+#lab15 .lpap{position:relative;background:#e2bc99;box-shadow:0 0 0 6px #271c17,0 0 0 8px #85604c,0 0 0 14px #13100e,0 22px 44px #000b;transform:rotateX(10deg);padding:clamp(8px,1.4vh,16px);max-width:100%;max-height:100%;overflow:hidden}
+#lab15 .lpap img{width:100%;height:100%;filter:invert(1) grayscale(1);opacity:.72;mix-blend-mode:multiply}
+#lab15 .lstage .ltimer{position:absolute;right:3.2%;top:5%;font:clamp(18px,2.4vw,40px) var(--mono);font-variant-numeric:tabular-nums;color:#ff926b;text-shadow:0 0 14px #ff582960}
+#lab15 .lstage .lcorner{position:absolute;top:6%;left:3.2%;color:#f1b29d;font:11px/1.6 var(--mono);letter-spacing:.13em}
+#lab15 .lprogress{position:absolute;bottom:0;left:0;right:0;height:3px;background:#ffffff0b}
+#lab15 .lprogress i{height:100%;background:var(--hot);display:block;transform:scaleX(0);transform-origin:left}
+#lab15 .lpan{position:absolute;inset:12% 12% 8%;border:8px solid #ac7963;border-radius:21px;box-shadow:inset 0 8px 14px #000b,inset 0 0 0 3px #582d23,0 12px 35px #0009,0 0 0 2px #d6aa90;background:linear-gradient(160deg,#592922,#1e110e);display:grid;place-items:center;overflow:hidden;touch-action:none}
+#lab15 .lsheet{position:relative;overflow:hidden;box-shadow:0 5px 9px #0008;background:#f0e8d6;padding:clamp(8px,1.6vh,22px);transform:rotate(-1.2deg)}
+#lab15 .lsheet canvas{display:block;width:100%;height:100%}
+#lab15 .lwater{pointer-events:none;position:absolute;inset:-10%;background:repeating-radial-gradient(ellipse at 12% 13%,transparent 0 9%,#ffc29922 10%,#fff0 12% 19%);animation:lwater 5s ease-in-out infinite alternate;mix-blend-mode:screen}
+#lab15 .lpan.done .lwater{animation:none;opacity:0}
+@keyframes openLab{from{opacity:0;transform:translateY(7px)}}
+@keyframes lreel{from{opacity:.4;clip-path:inset(0 43%)}to{opacity:1;clip-path:inset(0)}}
+@keyframes lwater{from{transform:rotate(-6deg) scale(.96)}to{transform:rotate(8deg) scale(1.1)}}
+@media(max-width:940px){
+ #lab15 .lword{display:none}#lab15 .ltop{gap:10px}
+ #lab15 .ltabs{flex:1;justify-content:space-evenly}
+ #lab15 .ltabs button{gap:5px}
+ #lab15 .lmeta{grid-template-columns:minmax(0,1fr) auto}
+ #lab15 .lhint{text-align:left;grid-column:1/-1}
+ #lab15 .lmeta{gap:5px 12px}
+}
+@media(max-width:740px){
+ #lab15 .ltop{gap:2px;padding:0 8px}
+ #lab15 .ltabs{gap:1px}
+ #lab15 .ltabs button{flex-direction:column;font-size:11px;gap:5px;min-width:36px;padding:0 3px}
+ #lab15 .lclose{padding:5px}
+ #lab15 .ltools,#lab15 .ladmin{gap:6px;padding:6px 8px;min-height:0}
+ #lab15 .ltools button,#lab15 select,#lab15 .ladmin button{padding:9px 11px;font-size:12px}
+ #lab15 .lmeta{padding:9px 13px max(12px,env(safe-area-inset-bottom))}
+ #lab15 .larrows{gap:4px}
+ #lab15 .larrows button{padding:8px}
+ #lab15 .lframe{inset:3% 4%}
+ #lab15 .lpan{inset:14% 4% 5%;border-width:5px}
+ #lab15 .leasel{inset:20% 8% 8%}
+ #lab15 .lmeta .lhint{font-size:11px}
+ #lab15 .lstatus{font-size:10px}
+ #cover .cLab{font-size:13px}
+ #dialog.dark #showLab{padding:6px 9px;font-size:12px}
+ #dialog.dark #caption{font-size:12px;flex:1}
+}
+@media(max-width:500px){
+ #cover .cLab:before{display:none}#cover .cLab{font-size:12px}#cover .cLab .long15{display:none}
+ #cover .cNav{gap:10px}
+ #lab15 .ltabs button{flex:1;min-width:32px}
+ #lab15 .ltimer{font-size:14px}
+ #lab15 .lstage .lcorner{font-size:10px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #lab15 .ltop{height:40px}#lab15 .ltabs button{flex-direction:row;gap:3px}
+ #lab15 .ltabs svg{width:15px;height:15px}#lab15 .ltabs button{font-size:11px}
+ #lab15 .lmeta{grid-template-columns:1fr auto 1fr;padding:4px 12px}#lab15 .lhint{grid-column:auto;text-align:right;font-size:10px}
+ #lab15 .ltools,#lab15 .ladmin{min-height:0;padding:4px}
+ #lab15 .ltools button,#lab15 select,#lab15 .ladmin button{padding:5px 10px}
+ #lab15 .lframe{inset:2% 5%}
+}
+@media(prefers-reduced-motion:reduce){
+ #lab15 *,#lab15[open]{animation:none!important;transition:none!important}
+}
+body.night #room{color:#fff8eb}
+body.night #room header button:not(#mood),body.night #room .bar button:not(.on),body.night #room #tools button{color:#fff8eb;transition:background .16s}
+body.night #room header button:not(#mood):hover,body.night #room .bar button:not(.on):hover,body.night #room #tools button:hover{color:#ffa783}
+body.night #room .bar button.on,body.night #room #mood{background:#fff5e5;color:#1c2127}
+@media(max-width:500px){
+ #lab15 .ltools{padding:7px 3px;gap:6px}
+ #lab15 .ltools button{padding:9px 8px;font-size:12px}
+}
+@media(max-width:359px){
+ #cover .cLogo svg{display:none}
+ #cover .cNav{gap:7px}
+ #lab15 .ltools button{padding:8px 6px;font-size:11px}
+}
+@media(orientation:landscape) and (max-height:535px){
+ #cover{--inset:4vw;grid-template-rows:clamp(44px,14vh,62px) minmax(166px,1fr) auto;overflow-y:auto}
+ #cover .hero{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;min-height:0}
+ #cover .cCopy{display:block;width:43%;padding:0}
+ #cover .edition{font-size:9px;gap:8px;justify-content:flex-start;margin:0}
+ #cover .edition b{width:26px}
+ #cover h1{margin:6px 0 0}
+ #cover .bookTitle{font-size:min(9vw,14vh)}
+ #cover .cnTitle{font-size:min(3vw,5.4vh);margin:5px 0}
+ #cover .cCopy p{font-size:clamp(10px,2.8vh,14px);margin:6px 0;line-height:1.6;letter-spacing:0}
+ #cover .plate{width:min(69vw,110vh);position:absolute;left:70%;top:50%;transform:translate(-50%,-50%);margin:0}
+ #cover .enter{font-size:12px;margin:6px 0 0;gap:12px;padding:0 15px;height:clamp(33px,10vh,45px);min-height:0}
+ #cover .cIndex{grid-template-columns:1fr 1fr;padding:9px 0 12px}
+ #cover .indexHeading,#cover .jBody small{display:none}
+ #cover .swatch{height:clamp(32px,10vh,48px);aspect-ratio:1.45}
+ #cover .jump{gap:11px}
+ #cover .jBody>span{font-size:14px}
+ #cover .cNav{gap:16px}
+ #cover .cLogo{font-size:14px}
+ #cover .cLogo svg{width:20px;margin-right:7px}
+ #cover .modes button{width:27px;height:27px}
+}
+@media(orientation:landscape) and (max-height:319px){
+ #cover .cCopy p,#cover .edition{display:none}
+ #cover .plate{width:min(60vw,84vh)}
+}
+@media(orientation:portrait) and (max-height:580px){
+ #cover .edition{display:none}
+ #cover .plate{width:min(98vw,49vh)}
+ #cover .cIndex{padding:10px 0 16px}
+ #cover .indexHeading{display:none}
+}
+#lab15 .ladmin span{font-size:12px;color:#c6b598;max-width:42vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#lab15 .ladmin button{max-width:78vw;overflow:hidden;text-overflow:ellipsis}
+#lab15 .ltools select{max-width:38vw;text-overflow:ellipsis}
+
+#lab15 .ltop{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0}
+#lab15 .ltabs{grid-column:2;justify-content:center;gap:clamp(12px,2vw,30px)}
+#lab15 .ltabs button{min-width:clamp(84px,8vw,124px);gap:9px;flex-direction:row;flex:none;letter-spacing:.08em;font-size:14px}
+#lab15 .lclose{grid-column:3;justify-self:end}
+#lab15 .lfocus{cursor:zoom-in}
+#lab15 .ladmin:empty{display:none}
+#lab15 .ltools button,#lab15 .ltools select{min-height:36px}
+#lab15 .lstage[data-screen=bath] .lpan{animation:printin .38s ease-out}
+@keyframes printin{from{opacity:.25;transform:translateY(14px)}}
+@media(max-width:740px){
+ #lab15 .ltabs button{font-size:13px;gap:6px}
+ #lab15 .ltools button,#lab15 .ltools select{font-size:12px;padding:7px 10px;min-height:34px}
+ #lab15 .lfilmhead{font-size:10px;letter-spacing:.105em}
+}
+@media(max-height:540px){#lab15 .lfilmhead{display:none}}
+@media(prefers-reduced-motion:reduce){#lab15 .lstage[data-screen=bath] .lpan{animation:none}}
+#lab15 .lstage[data-screen=film]{touch-action:pan-y pinch-zoom;container-type:size}
+#lab15 .lnegative{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);background:#241b16;box-shadow:0 8px 60px #000b,inset 0 0 0 1px #92654579;animation:lreel .48s cubic-bezier(.15,.72,.28,1)}
+#lab15 .lstrip{--cell:min(55vw,81vh);--h:min(53vh,38vw);--rim:clamp(29px,5.6vh,50px);--gap:10px;overflow:hidden;overflow:clip;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;cursor:grab;position:relative}
+#lab15 .ltrack{position:relative;left:calc((100% - var(--cell)) / 2);width:max-content;display:flex;gap:var(--gap);align-items:center;padding-block:var(--rim);will-change:transform}
+#lab15 .ltrack:before,#lab15 .ltrack:after{content:'';position:absolute;left:-100vw;right:-100vw;height:clamp(7px,1.3vh,13px);top:calc(var(--rim) * .26);background:repeating-linear-gradient(90deg,#0a0908 0 14px,transparent 14px 30px);pointer-events:none}
+#lab15 .ltrack:after{top:auto;bottom:calc(var(--rim) * .16)}
+#lab15 .lstrip .lslot{width:var(--cell);height:var(--h);padding:0;margin:0;border:0;position:relative;border-radius:0;flex:none;background:#0e0b09;cursor:inherit;transition:none;opacity:.57;touch-action:pan-y pinch-zoom}
+#lab15 .lstrip .lslot:hover{background-color:#0e0b09}
+#lab15 .lslot img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#lab15 .lslot span{position:absolute;left:2px;top:calc(100% + var(--rim)*.12);color:#e4a966;font:clamp(9px,1.25vh,11px)/1 var(--mono);letter-spacing:.12em;pointer-events:none}
+#lab15 .lgate{position:absolute;top:var(--rim);bottom:var(--rim);width:var(--cell);left:calc((100% - var(--cell))/2);pointer-events:none;outline:1px solid #ffa752c9}
+#lab15 .lgate:before,#lab15 .lgate:after{content:'';position:absolute;left:50%;width:10px;height:5px;background:#ffab61;clip-path:polygon(0 0,100% 0,50% 100%);transform:translateX(-50%);bottom:calc(100% + 4px)}
+#lab15 .lgate:after{top:calc(100% + 4px);transform:translateX(-50%) rotate(180deg)}
+#lab15 .lstrip:after{content:'';pointer-events:none;position:absolute;inset:0;background:linear-gradient(90deg,#09070657,transparent 14% 86%,#09070657)}
+#lab15 .lstrip .lslot[aria-current=true]{cursor:zoom-in}
+@media(hover:hover){
+ #lab15 .lstrip:not(.ldrag):not(.lmoving) .lslot[aria-current=false]{transition:opacity .15s}
+ #lab15 .lstrip:not(.ldrag):not(.lmoving) .lslot[aria-current=false]:hover{opacity:.84!important}
+}
+#lab15 .lstrip.ldrag,#lab15 .lstrip.ldrag .lslot{cursor:grabbing}
+#lab15 .lstrip.lmoving .lslot{cursor:grab}
+@media(max-width:960px){#lab15 .lstrip{--cell:68vw;--h:min(47vh,49vw)}}
+@media(max-width:740px){#lab15 .lstrip{--cell:81vw;--h:min(48vh,76vw)}}
+@media(max-height:500px) and (orientation:landscape){
+ #lab15 .lstrip{--cell:60vh;--h:43vh;--rim:23px}
+ #lab15 .lslot span{display:none}
+}
+@supports(height:1cqh){
+ #lab15 .lstrip{--h-fit:min(var(--h),max(38px,100cqh - 2 * var(--rim) - 14px))}
+ #lab15 .lstrip .lslot{height:var(--h-fit)}
+ @media(min-height:541px){#lab15 .lstrip{--h-fit:min(var(--h),max(38px,94cqh - 2 * var(--rim) - 44px))}}
+}
+</style>
 <body>
 <main id="cover" aria-label="作品集封面">
  <div class="cTop">
   <div class="cLogo"><svg width="31" height="34" viewBox="0 0 34 36" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M2 26V9l15-7 15 7v17l-15 8zM17 2v17l15 7M17 19 2 26"/><path d="M7 13l6-3v8l-6 3z" stroke="none" fill="var(--hot)"/></svg>JIN’S STUDIO<span>.</span></div>
-  <div class="cNav"><button onclick="openWork('about')" class="cAbout">关于我 <svg viewBox="0 0 16 16"><path d="M3 13 13 3H4m9 0v9"/></svg></button>
+  <div class="cNav"><button class="cLab" onclick="jinLab.open('film')" aria-label="摄影互动">摄影互动</button><button onclick="openWork('about')" class="cAbout">关于我 <svg viewBox="0 0 16 16"><path d="M3 13 13 3H4m9 0v9"/></svg></button>
   <div class="modes" role="group" aria-label="封面和工作室的昼夜模式">
    <button id="sunny" aria-pressed="true" title="白天 · 造物" aria-label="白天" onclick="previewMode(0)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2v2M12 20v2M2 12h2m16 0h2M5 5l1.45 1.45m11.1 11.1L19 19M19 5l-1.45 1.45m-11.1 11.1L5 19"/></svg></button>
    <button id="midnight" aria-pressed="false" title="夜晚 · 显影" aria-label="黑夜" onclick="previewMode(1)"><svg viewBox="0 0 24 24"><path d="M20.9 14.2A9 9 0 0 1 9.8 3a9.1 9.1 0 1 0 11.1 11.2Z"/></svg></button>
@@ -385,8 +605,8 @@ article{padding:3vh 3vw;background:#faf9f3;color:#21231e;width:min(60%,940px);he
    <button class="enter" id="enter" onclick="enterRoom()"><span aria-live="polite" id="entryname">进入 3D 工作室</span><svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button><div id="notice" hidden style="margin-top:12px;font-size:13px">3D 加载遇到问题，可先浏览下方作品，或 <a style="color:inherit" href="?cpu=1">切换兼容模式</a>。</div>
   </div>
   <button class="plate" aria-label="进入三维房间" onclick="enterRoom()" tabindex="-1">
-    <img id="studioDay" alt="秋日工作室里的打印机、喷涂箱和工作台" src="jin-day.jpg?v=my5j7c7g">
-    <img id="studioNight" alt="秋夜暗房里的放大机和晾晒的照片" src="jin-night.jpg?v=my5j7c7g">
+    <img id="studioDay" alt="秋日工作室里的打印机、喷涂箱和工作台" src="jin-day.jpg?v=706966c08fab">
+    <img id="studioNight" alt="秋夜暗房里的放大机和晾晒的照片" src="jin-night.jpg?v=5bccccdf1fde">
     <span class="takeFinder" aria-hidden="true">
       <i></i><i></i><i></i><i></i>
       <svg viewBox="0 0 78 78" fill="none">
@@ -400,8 +620,8 @@ article{padding:3vh 3vw;background:#faf9f3;color:#21231e;width:min(60%,940px);he
  </div>
  <div class="cIndex">
    <div class="indexHeading">作品直达 <span>INDEX</span></div>
-   <button class="jump" onclick="openWork('design')"><span class="swatch product"><img id="dThumb" src="jin-pages0.jpg?v=my5j7c7g" alt=""></span><span class="jBody"><span>产品设计</span><small><span class="designLabel">家庭厨余堆肥机 · 从试配到组装</span></small></span><svg viewBox="0 0 24 24"><path d="M4 20 20 4H6m14 0v14"/></svg></button>
-   <button class="jump" onclick="openWork('photo')"><span class="swatch"><img id="pThumb" src="jin-photos0.jpg?v=my5j7c7g" alt=""></span><span class="jBody"><span>摄影选集</span><small><span class="photoLabel">我镜头下的世界</span><span class="totalLabel"> · 12 幅</span></small></span><svg viewBox="0 0 24 24"><path d="M4 20 20 4H6m14 0v14"/></svg></button>
+   <button class="jump" onclick="openWork('design')"><span class="swatch product"><img id="dThumb" src="jin-pages0.jpg?v=83b4fba2a88f" alt=""></span><span class="jBody"><span>产品设计</span><small><span class="designLabel">家庭厨余堆肥机 · 从试配到组装</span></small></span><svg viewBox="0 0 24 24"><path d="M4 20 20 4H6m14 0v14"/></svg></button>
+   <button class="jump" onclick="openWork('photo')"><span class="swatch"><img id="pThumb" src="jin-photos0.jpg?v=8f69e0a4ef37" alt=""></span><span class="jBody"><span>摄影选集</span><small><span class="photoLabel">我镜头下的世界</span><span class="totalLabel"> · 12 幅</span></small></span><svg viewBox="0 0 24 24"><path d="M4 20 20 4H6m14 0v14"/></svg></button>
  </div>
 </main>
 
@@ -435,7 +655,7 @@ article{padding:3vh 3vw;background:#faf9f3;color:#21231e;width:min(60%,940px);he
 <div class=help><span class=desk>拖动旋转　 /　 滚轮缩放　 /　 右键平移　 /　 悬停查看互动</span><span class=mob>拖动旋转　·　双指缩放　·　轻点物件</span></div>
 <div id=hint hidden></div>
 </div>
-<div id=dialog role="dialog" aria-modal="true" aria-labelledby="caption" hidden onclick="if(event.target===this)quit()"><article><div class=row><b id=caption></b><button id="cvLaunch">完整简历 ↗</button><button id=exit onclick="quit()">返回房间 ×</button></div>
+<div id=dialog role="dialog" aria-modal="true" aria-labelledby="caption" hidden onclick="if(event.target===this)quit()"><article><div class=row><b id=caption></b><button id="showLab">互动看展 ↗</button><button id="cvLaunch">完整简历 ↗</button><button id=exit onclick="quit()">返回房间 ×</button></div>
 <div id=gallery><div id=view><img id=image onclick="this.classList.toggle('large')"></div><div id=detail></div><div class=row><button onclick="next(-1)">上一页</button><span id=page></span><button onclick="next(1)">下一页</button></div></div>
 <div id="cvNav" hidden><button id="backPaper">← 返回手记</button><b>个人简历</b><button id="printCV">打印 / 保存 PDF</button></div><div id="readTrack"></div><div id="cvRoot" hidden></div><div id=intro hidden><div class="gazette">
 <div class="special">STUDIO NOTES &nbsp; / &nbsp; 人物特刊</div>
@@ -499,7 +719,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
  -->
-<noscript>请启用 JavaScript 后刷新，以使用交互功能。</noscript><script>var profileV4={"noPhoto":false,"noDesign":false,"name":"金城昊","year":"2026","intro":"白天，在工作室做产品设计。\n入夜，在暗房里看我的摄影作品。","bio":"我是产品设计专业的大四学生，正在寻找毕业实习机会。\n\n我喜欢把想法做成拿得起来的东西。从建模、3D 打印到给样件喷涂，每一次试装都会让我重新考虑结构、比例和手感。\n\n从大一开始，我也常带着相机出门。工作室里的一张桌子用来做模型，入夜后，它就成了看照片的地方。","contact":"1936278367@qq.com","design":"家庭厨余堆肥机 · 从试配到组装","photo":"我镜头下的世界","mode":0,"entrance":0,"season":3,"folio":"Portfolio","photos":[{"title":"2026_06_15_07_17_04_IMG_4540","src":"jin-photos0.jpg?v=my5j7c7g"},{"title":"2025_08_25_21_41_32_IMG_0331","src":"jin-photos1.jpg?v=my5j7c7g"},{"title":"2026_01_09_19_01_32_IMG_0256","src":"jin-photos2.jpg?v=my5j7c7g"},{"title":"2026_03_21_17_34_09_IMG_0322","src":"jin-photos3.jpg?v=my5j7c7g"},{"title":"2026_04_02_15_08_12_IMG_0555","src":"jin-photos4.jpg?v=my5j7c7g"},{"title":"2026_04_19_20_03_34_IMG_0755","src":"jin-photos5.jpg?v=my5j7c7g"},{"title":"2026_06_19_16_05_48_IMG_1539","src":"jin-photos6.jpg?v=my5j7c7g"},{"title":"2026_07_07_21_58_34_IMG_1721","src":"jin-photos7.jpg?v=my5j7c7g"},{"title":"2026_07_07_22_02_55_IMG_1728","src":"jin-photos8.jpg?v=my5j7c7g"},{"title":"2026_07_25_17_32_51_IMG_1983","src":"jin-photos9.jpg?v=my5j7c7g"},{"title":"2026_07_25_17_32_55_IMG_1985","src":"jin-photos10.jpg?v=my5j7c7g"},{"title":"2026_09_25_18_20_56_IMG_3095","src":"jin-photos11.jpg?v=my5j7c7g"}],"pages":[{"title":"展示样机方案","src":"jin-pages0.jpg?v=my5j7c7g"},{"title":"零件试配","src":"jin-pages1.jpg?v=my5j7c7g"},{"title":"五金清单","src":"jin-pages2.jpg?v=my5j7c7g"},{"title":"装配过程 I","src":"jin-pages3.jpg?v=my5j7c7g"},{"title":"装配过程 II","src":"jin-pages4.jpg?v=my5j7c7g"},{"title":"装配过程 III","src":"jin-pages5.jpg?v=my5j7c7g"},{"title":"装配过程 IV","src":"jin-pages6.jpg?v=my5j7c7g"},{"title":"定位纸样","src":"jin-pages7.jpg?v=my5j7c7g"},{"title":"打印分盘","src":"jin-pages8.jpg?v=my5j7c7g"}],"modelCover":true,"cv":{"job":"产品设计 · 摄影·毕业实习","info":"1936278367@qq.com","img":"jin-cv.jpg?v=my5j7c7g","x":50,"y":35,"summary":"产品设计专业出身，具有一定的设计方面知识储备，曾经有参与商业设计的经历;热爱摄影，对商业摄影有深入的理解，具有多次商业拍摄经历，积累了丰富的经验，我喜欢把想法做成可以拿在手里的模型，画出结构、打印零件，再通过一次次试装调整比例和手感。我相信不论是设计或是摄影都不仅仅是视觉上的美观，更是能够有效传达信息、引发共鸣的桥梁。期待与更多志同道合的伙伴合作，共同创造出更有价值的作品!","sections":[{"label":"教育背景","en":"EDUCATION","items":[{"title":"浙江师范大学行知学院","sub":"全日制本科·产品设计·大四","time":"","text":"荣誉与奖项：\n米兰设计周——中国高校设计学科师生优秀作品省赛三等奖\n“八婺光影·青春视界“2025年金华市大学生电影季微视频(微电影)作品征集大赛二等奖\n“八婺光影·青春视界“2025年金华市大学生电影季微视频(微电影)作品征集大赛三等奖"}]},{"label":"项目经历","en":"PROJECTS","items":[{"title":"活动摄影拍摄","sub":"拍摄摄影师","time":"","text":"工作内容:跟随活动团队进行户外或室内活动拍摄，长期跟拍活动内容。\n项目经验:完整记录团队活动，最终梳理年度活动\n流程视频。"},{"title":"非遗纪录片拍摄","sub":"纪录片拍摄副机位","time":"","text":"参与非遗纪录片拍摄项目，记录金华非遗黑陶制作全流程，并完成副机位拍摄任务，后期辅助制作纪录片内容。"}]},{"label":"专业技能","en":"SKILLS","items":[{"title":"剪辑调色软件工具","sub":"","time":"","text":"熟练使用Light Room、DaVinci Resolve、剪映等调色剪辑软件能够独立完成基础剪辑调色选片等流程。"},{"title":"AI 工具与实战","sub":"","time":"","text":"熟练使用 Claude、ChatGPT、Gemini 及 Antigravity、Codex 快速搭建可交互原型（Vibe Coding）；具备 Prompt 编写、Bad Case 排查与评估迭代经验，能结合大模型搭建自动化内容处理工作流。"},{"title":"建模工具","sub":"","time":"","text":"熟练使用 Blender、Rino等建模软件，可以独立完成基础模型构建。"},{"title":"产品与运营","sub":"","time":"","text":"需求调研与竞品分析、PRD 撰写与流程/原型设计（熟练使用 Axure、墨刀）、内容分级筛选与分发策略、种子用户反馈收集与社群维护、活动执行与基础数据复盘。"}]},{"label":"其他经历","en":"Other Experience","items":[{"title":"摄影方面作品多次入选徕卡LFI与VOGUE 等摄影期刊","sub":"","time":"","text":"PhotoVogue  &  Leica LFI & MAG-B PHOTOS & 500px"},{"title":"","sub":"","time":"","text":""},{"title":"视觉中国500px 20张签约直通","sub":"","time":"","text":"视觉中国500px签约摄影师"}]}]},"paper":{"mast":"JIN CHENGHAO","issue":"VOL. 01","section":"白天做模型，入夜看照片。","headline":"Between the\nWORKBENCH\n& THE DARKROOM","legend":"金城昊","stamp":"JIN","slogan":"DESIGN IN DAYLIGHT, PRINT AFTER DARK","letter":"WRITE ME","foot":"金城昊个人作品集　·　设计与摄影","shot":1,"src":"jin-portrait.jpg?v=my5j7c7g","x":38,"y":23,"color":false,"tag1":"DESIGN","title1":"产品设计","desc1":"从厨房到阳台，琢磨一把咖啡渣还能去哪儿。","tag2":"MODEL","title2":"动手试装","desc2":"把零件打出来，拿在手里试一试，才知道哪里差半毫米。","tag3":"STREET","title3":"街头摄影","desc3":"戏台上锣鼓正响，我常把镜头转向台下。","tag4":"MINIATURE","title4":"微缩世界","desc4":"给一辆 1∶64 的小车打光，在桌面上拍出公路的感觉。","pic":54,"height":65,"width":930,"body":100,"head":94,"space":107}};
+<noscript>请启用 JavaScript 后刷新，以使用交互功能。</noscript><script>var profileV4={"noPhoto":false,"noDesign":false,"name":"金城昊","year":"2026","intro":"白天，在工作室做产品设计。\n入夜，在暗房里看我的摄影作品。","bio":"我是产品设计专业的大四学生，正在寻找毕业实习机会。\n\n我喜欢把想法做成拿得起来的东西。从建模、3D 打印到给样件喷涂，每一次试装都会让我重新考虑结构、比例和手感。\n\n从大一开始，我也常带着相机出门。工作室里的一张桌子用来做模型，入夜后，它就成了看照片的地方。","contact":"1936278367@qq.com","design":"家庭厨余堆肥机 · 从试配到组装","photo":"我镜头下的世界","mode":0,"entrance":0,"season":3,"folio":"Portfolio","photos":[{"title":"2026_06_15_07_17_04_IMG_4540","src":"jin-photos0.jpg?v=8f69e0a4ef37"},{"title":"2025_08_25_21_41_32_IMG_0331","src":"jin-photos1.jpg?v=45e482f55a61"},{"title":"2026_01_09_19_01_32_IMG_0256","src":"jin-photos2.jpg?v=0b86372d3fc3"},{"title":"2026_03_21_17_34_09_IMG_0322","src":"jin-photos3.jpg?v=468ad761c730"},{"title":"2026_04_02_15_08_12_IMG_0555","src":"jin-photos4.jpg?v=8a6445f3f4eb"},{"title":"2026_04_19_20_03_34_IMG_0755","src":"jin-photos5.jpg?v=4460591bbcb8"},{"title":"2026_06_19_16_05_48_IMG_1539","src":"jin-photos6.jpg?v=0ae894cd91c5"},{"title":"2026_07_07_21_58_34_IMG_1721","src":"jin-photos7.jpg?v=bb8b077fe5dd"},{"title":"2026_07_07_22_02_55_IMG_1728","src":"jin-photos8.jpg?v=4a814987aa72"},{"title":"2026_07_25_17_32_51_IMG_1983","src":"jin-photos9.jpg?v=4c157d487ec7"},{"title":"2026_07_25_17_32_55_IMG_1985","src":"jin-photos10.jpg?v=4c9f91641c43"},{"title":"2026_09_25_18_20_56_IMG_3095","src":"jin-photos11.jpg?v=61eeb350a98d"}],"pages":[{"title":"展示样机方案","src":"jin-pages0.jpg?v=83b4fba2a88f"},{"title":"零件试配","src":"jin-pages1.jpg?v=c1097a91e58e"},{"title":"五金清单","src":"jin-pages2.jpg?v=35c586cf81df"},{"title":"装配过程 I","src":"jin-pages3.jpg?v=571a9b0333b9"},{"title":"装配过程 II","src":"jin-pages4.jpg?v=63f2a4797089"},{"title":"装配过程 III","src":"jin-pages5.jpg?v=e7565ae33405"},{"title":"装配过程 IV","src":"jin-pages6.jpg?v=592c3c10a8d0"},{"title":"定位纸样","src":"jin-pages7.jpg?v=ba9e59ac8ca2"},{"title":"打印分盘","src":"jin-pages8.jpg?v=4a8ab55ec6fd"}],"modelCover":true,"cv":{"job":"产品设计 · 摄影·毕业实习","info":"1936278367@qq.com","img":"jin-cv.jpg?v=ebd33da8a3da","x":50,"y":35,"summary":"产品设计专业出身，具有一定的设计方面知识储备，曾经有参与商业设计的经历;热爱摄影，对商业摄影有深入的理解，具有多次商业拍摄经历，积累了丰富的经验，我喜欢把想法做成可以拿在手里的模型，画出结构、打印零件，再通过一次次试装调整比例和手感。我相信不论是设计或是摄影都不仅仅是视觉上的美观，更是能够有效传达信息、引发共鸣的桥梁。期待与更多志同道合的伙伴合作，共同创造出更有价值的作品!","sections":[{"label":"教育背景","en":"EDUCATION","items":[{"title":"浙江师范大学行知学院","sub":"全日制本科·产品设计·大四","time":"","text":"荣誉与奖项：\n米兰设计周——中国高校设计学科师生优秀作品省赛三等奖\n“八婺光影·青春视界“2025年金华市大学生电影季微视频(微电影)作品征集大赛二等奖\n“八婺光影·青春视界“2025年金华市大学生电影季微视频(微电影)作品征集大赛三等奖"}]},{"label":"项目经历","en":"PROJECTS","items":[{"title":"活动摄影拍摄","sub":"拍摄摄影师","time":"","text":"工作内容:跟随活动团队进行户外或室内活动拍摄，长期跟拍活动内容。\n项目经验:完整记录团队活动，最终梳理年度活动\n流程视频。"},{"title":"非遗纪录片拍摄","sub":"纪录片拍摄副机位","time":"","text":"参与非遗纪录片拍摄项目，记录金华非遗黑陶制作全流程，并完成副机位拍摄任务，后期辅助制作纪录片内容。"}]},{"label":"专业技能","en":"SKILLS","items":[{"title":"剪辑调色软件工具","sub":"","time":"","text":"熟练使用Light Room、DaVinci Resolve、剪映等调色剪辑软件能够独立完成基础剪辑调色选片等流程。"},{"title":"AI 工具与实战","sub":"","time":"","text":"熟练使用 Claude、ChatGPT、Gemini 及 Antigravity、Codex 快速搭建可交互原型（Vibe Coding）；具备 Prompt 编写、Bad Case 排查与评估迭代经验，能结合大模型搭建自动化内容处理工作流。"},{"title":"建模工具","sub":"","time":"","text":"熟练使用 Blender、Rino等建模软件，可以独立完成基础模型构建。"},{"title":"产品与运营","sub":"","time":"","text":"需求调研与竞品分析、PRD 撰写与流程/原型设计（熟练使用 Axure、墨刀）、内容分级筛选与分发策略、种子用户反馈收集与社群维护、活动执行与基础数据复盘。"}]},{"label":"其他经历","en":"Other Experience","items":[{"title":"摄影方面作品多次入选徕卡LFI与VOGUE 等摄影期刊","sub":"","time":"","text":"PhotoVogue  &  Leica LFI & MAG-B PHOTOS & 500px"},{"title":"","sub":"","time":"","text":""},{"title":"视觉中国500px 20张签约直通","sub":"","time":"","text":"视觉中国500px签约摄影师"}]}]},"paper":{"mast":"JIN CHENGHAO","issue":"VOL. 01","section":"白天做模型，入夜看照片。","headline":"Between the\nWORKBENCH\n& THE DARKROOM","legend":"金城昊","stamp":"JIN","slogan":"DESIGN IN DAYLIGHT, PRINT AFTER DARK","letter":"WRITE ME","foot":"金城昊个人作品集　·　设计与摄影","shot":1,"src":"jin-portrait.jpg?v=4e6c22f795f7","x":38,"y":23,"color":false,"tag1":"DESIGN","title1":"产品设计","desc1":"从厨房到阳台，琢磨一把咖啡渣还能去哪儿。","tag2":"MODEL","title2":"动手试装","desc2":"把零件打出来，拿在手里试一试，才知道哪里差半毫米。","tag3":"STREET","title3":"街头摄影","desc3":"戏台上锣鼓正响，我常把镜头转向台下。","tag4":"MINIATURE","title4":"微缩世界","desc4":"给一辆 1∶64 的小车打光，在桌面上拍出公路的感觉。","pic":54,"height":65,"width":930,"body":100,"head":94,"space":107}};
 (function(){
 var q=function(id){return document.getElementById(id)},cover=q('cover'),dialog=q('dialog'),mode=0,idx=0,section='',loading=false,original,failed=false;
 // One entrance per click. The cover keeps moving while the renderer is prepared underneath.
@@ -836,7 +1056,7 @@ panel.addEventListener('scroll',readProgress,{passive:true})
 cvRoot.addEventListener('scroll',readProgress,{passive:true})
 window.addEventListener('resize',readProgress)
 window.addEventListener('keydown',e=>{
- if(readingCV&&e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();backCV()}
+ if(window.jinLab?.active)return; if(readingCV&&e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();backCV()}
  if(!dialog.hidden&&!panel.hidden&&e.key==='Tab'){
   const steps=[...dialog.querySelectorAll('button,input[type=range]')].filter(n=>n.getClientRects().length&&!n.disabled)
   let i=steps.indexOf(document.activeElement)
@@ -869,14 +1089,14 @@ function paint(){
  q('image').className='';q('image').src=list[idx].src;q('image').alt=list[idx].title
  q('detail').textContent=list[idx].title;q('page').textContent=(idx+1)+' / '+list.length;q('view').scrollTop=0
 }
-window.openWork=function(key){
+window.openWork=function(key){if(key==='photo'&&!window.authoring&&window.jinLab){window.jinLab.open('film');return}
  if(!section)original=document.activeElement
  section=key;idx=0;cover.inert=true;dialog.hidden=false;dialog.setAttribute('data-cover','')
  q('exit').textContent='返回封面 ×';paint();q('exit').focus()
 }
 window.next=function(n){idx+=n;paint()}
 window.quit=function(){section='';dialog.hidden=true;cover.inert=false;if(original)original.focus()}
-function keys(e){
+function keys(e){if(window.jinLab?.active)return;
  if(!section)return
  if(e.key==='Escape')window.quit()
  else if(section==='about')return
@@ -919,8 +1139,497 @@ window.enterRoom=function(){
  },25000)
  script.onload=function(){stopScript();if(window.buildStudio)run();else error('3D 脚本不完整')}
  script.onerror=function(){stopScript();error('3D 文件下载失败')}
- try{script.src='./studio-r11.js';document.head.appendChild(script)}catch(err){stopScript();error(err)}
+ try{script.src='./studio-r17.js?v=033e78842ca1';document.head.appendChild(script)}catch(err){stopScript();error(err)}
 }
 if(['#about','#resume'].includes(location.hash)){window.openWork('about');if(location.hash==='#resume')openCV()}
 })();
+;(()=>{
+const get=id=>document.getElementById(id)
+const root=document.createElement('dialog')
+root.id='lab15'
+root.setAttribute('aria-label','摄影互动')
+root.innerHTML=`<div class="ltop"><div class="lword">JIN’S <em>•</em> STUDIO</div><div class="ltabs" aria-label="摄影互动方式" role="group"></div><button class="lclose" title="关闭 · Esc" aria-label="关闭"></button></div>
+<div class="lstage"></div>
+<div class="ltools"></div>
+<div class="ladmin"></div>
+<div class="lmeta"><div><div class="lstatus"></div><div class="ltitle"></div></div><div class="larrows"><button aria-label="上一张" title="上一张 · ←"></button><span class="lcount" aria-live="polite"></span><button aria-label="下一张" title="下一张 · →"></button></div><div class="lhint"></div></div>
+<div hidden role="status" class="lalert"></div>`
+document.body.append(root)
+const q=s=>root.querySelector(s),stage=q('.lstage'),tools=q('.ltools'),admin=q('.ladmin'),close=q('.lclose'),nav=q('.ltabs')
+const prev=q('.larrows button:first-child'),next=q('.larrows button:last-child')
+const modes={
+ film:['胶片','FILM','M2 5h20v14H2zM2 9h20M2 15h20M7 5v4m5-4v4m5-4v4M7 15v4m5-4v4m5-4v4'],
+ darkroom:['暗房','DARKROOM','M8 3h8v5H8zM10 8v3h4V8M8 13l-3 5m11-5 3 5M3 21h18']
+}
+const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'
+const reduced=()=>!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+const num=i=>String(i).padStart(2,'0'),limit=(x,a,b)=>Math.max(a,Math.min(b,x))
+const make=(parent,tag='div',cls='',txt)=>{let o=document.createElement(tag);if(cls)o.className=cls;if(txt!=null)o.textContent=txt;parent.append(o);return o}
+const button=(p,txt,fn,css='')=>{let b=make(p,'button',css,txt);b.type='button';b.onclick=fn;return b}
+const tool=(txt,fn,css)=>button(tools,txt,fn,css)
+const load=(p,photo,cls='')=>{let el=make(p,'img',cls);el.alt=photo.title;el.draggable=false;el.src=photo.src;return el}
+const play=(el,frames,time,options={})=>{if(!reduced()&&el.animate)return el.animate(frames,{duration:time,easing:'cubic-bezier(.23,.65,.22,1)',...options})}
+let mode='film',pos=0,collection='',ink=0,ready=false,generation=0,afterResize,moveBy,runAction,cleanup=[],lastFocus,notification
+const all=()=>profileV4.noPhoto?[]:profileV4.photos
+
+const series=()=>all().map((o,i)=>i).filter(i=>!collection||all()[i].series===collection)
+const message=txt=>{let n=q('.lalert');n.textContent=txt;n.hidden=false;clearTimeout(notification);notification=setTimeout(()=>n.hidden=true,2100)}
+function metadata(title,idx,count,hint,label=mode==='darkroom'?'DARKROOM':'FILM'){
+ q('.lstatus').textContent=label
+ q('.ltitle').textContent=title
+ q('.ltitle').title=title
+ q('.lcount').textContent=num(idx)+' / '+num(count)
+ q('.lhint').textContent=hint
+ prev.disabled=next.disabled=count<2
+}
+function title(o,i){
+ const str=o?.title||''
+ return !str||/^(?:\d{4}_\d\d_\d\d|IMG[_-]|DSC[_-])/i.test(str)?'照片 '+num(i+1):str
+}
+function sizeBox(el,img,space,f=.99,border=0){
+ function fit(){
+  if(!el.isConnected||!img.naturalWidth)return
+  let w=Math.max(1,space.clientWidth*f-border),h=Math.max(1,space.clientHeight*f-border),ratio=Math.min(w/img.naturalWidth,h/img.naturalHeight)
+  el.style.width=Math.round(img.naturalWidth*ratio+border)+'px';el.style.height=Math.round(img.naturalHeight*ratio+border)+'px'
+ }
+ el.style.maxWidth='100%';el.style.maxHeight='100%'
+ let ro=window.ResizeObserver&&new ResizeObserver(fit)
+ if(ro){ro.observe(space);cleanup.push(()=>ro.disconnect())}else afterResize=fit
+ img.addEventListener('load',fit);fit()
+}
+function dispose(){
+ generation++;cleanup.splice(0).forEach(f=>f())
+ clearTimeout(notification);q('.lalert').hidden=true
+ afterResize=moveBy=runAction=null
+}
+function end(){
+ if(!ready)return
+ dispose();ready=false
+ if(root.close)root.close();else root.removeAttribute('open')
+ stage.replaceChildren();tools.replaceChildren();admin.replaceChildren()
+ if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true})
+ window.dispatchEvent(new Event('jin-lab-close'))
+}
+function open(view,i){
+ if(!modes[view]&&view!=='detail')return
+ if(!ready){
+  lastFocus=document.activeElement;ready=true;collection=''
+  if(root.showModal)root.showModal();else root.setAttribute('open','')
+  window.dispatchEvent(new Event('jin-lab-open'))
+  close.focus({preventScroll:true})
+ }
+ if(Number.isInteger(i))pos=i
+ if(view==='darkroom')ink=0
+ mode=view;render()
+}
+function go(direction){
+ if(!ready)return
+ if(moveBy){moveBy(direction);return}
+ const ids=series()
+ if(ids.length<2)return
+ pos=ids[(ids.indexOf(pos)+direction+ids.length)%ids.length]
+ ink=0;render(true)
+}
+for(const [key,[name,en,d]] of Object.entries(modes)){
+ let b=button(nav,'',()=>{if(mode!==key)open(key)});b.dataset.mode=key
+ b.innerHTML=icon(d)+'<span>'+name+'</span>';b.title=name+' · '+en
+}
+close.innerHTML=icon('M6 6l12 12M18 6 6 18')
+prev.innerHTML=icon('M20 12H4m7-7-7 7 7 7')
+next.innerHTML=icon('M4 12h16m-7-7 7 7-7 7')
+prev.onclick=()=>go(-1);next.onclick=()=>go(1);close.onclick=end
+root.oncancel=e=>{e.preventDefault();if(mode==='detail')open('film');else end()}
+function render(move=false){
+ dispose()
+ let gen=generation
+ stage.replaceChildren();tools.replaceChildren();admin.replaceChildren()
+ stage.dataset.screen=mode
+ for(let b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.mode===(mode==='darkroom'?'darkroom':'film')))
+ const shots=all()
+ pos=limit(pos,0,Math.max(0,shots.length-1))
+ let o=shots[pos]
+ if(!o){make(stage,'div','lblank','摄影作品整理中');metadata('摄影选集',0,0,'');return}
+ if(collection&&o.series!==collection)collection=''
+ frameTitle(o,'左右切换照片')
+ if(mode==='detail')detail(o,move)
+ if(mode==='film')film(shots)
+ if(mode==='darkroom')exposure(o)
+ if(!move&&mode!=='film')play(stage,[{opacity:.25,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],245)
+ if(window.authoring&&window.labEditControls)window.labEditControls(admin,mode,pos)
+ if(!root.contains(document.activeElement)&&gen===generation)close.focus({preventScroll:true})
+}
+function frameTitle(o,hint){
+ const ids=series()
+ metadata(title(o,pos),ids.indexOf(pos)+1,ids.length,hint,mode==='darkroom'?'DARKROOM':collection||'FILM')
+}
+function detail(o,moving){
+ const frame=make(stage,'div','lframe'),mask=make(frame,'div','lfocus'),img=load(mask,o)
+ sizeBox(mask,img,frame,1)
+ img.alt=title(o,pos)
+ frameTitle(o,'轻点照片放大 · 左右滑动切换')
+ if(moving)play(mask,[{opacity:.28},{opacity:1}],170)
+ const origin=e=>{
+  let r=mask.getBoundingClientRect()
+  img.style.transformOrigin=limit(100*(e.clientX-r.left)/r.width,0,100)+'% '+limit(100*(e.clientY-r.top)/r.height,0,100)+'%'
+ }
+ mask.onclick=e=>{
+  origin(e);let zoom=mask.classList.toggle('lzoom')
+  frameTitle(o,zoom?'移动查看细节 · 轻点还原':'轻点照片放大 · 左右滑动切换')
+ }
+ mask.onpointermove=e=>{if(mask.classList.contains('lzoom'))origin(e)}
+ frame.onclick=e=>{if(e.target===frame)open('film')}
+ tool('← 返回胶片',()=>open('film'))
+ if(o.before){
+   let show=false
+   let pair=tool('查看原片',()=>{
+     show=!show;img.src=show?o.before:o.src
+     img.alt=show?'原片':title(o,pos)
+     pair.textContent=show?'返回成片':'查看原片'
+     mask.classList.remove('lzoom')
+     frameTitle(o,show?'正在查看原片':'轻点照片放大 · 左右滑动切换')
+   })
+ }
+ runAction=()=>open('film')
+}
+function film(shots){
+ const ids=series(),tags=Array.from(new Set(shots.map(o=>o.series).filter(Boolean)))
+ let at=ids.indexOf(pos)
+ const head=make(stage,'div','lfilmhead')
+ make(head,'span','','JIN　/　135')
+ make(head,'span','','ROLL '+num(tags.indexOf(collection)+2)+'　·　'+num(ids.length)+' FRAMES')
+ if(tags.length){
+  const choose=make(tools,'select');choose.setAttribute('aria-label','选择摄影专题')
+  for(let tag of ['',...tags]){let op=make(choose,'option','',tag||'全部作品');op.value=tag;op.selected=tag===collection}
+  choose.onchange=()=>{collection=choose.value;pos=series()[0];render()}
+ }
+ const carrier=make(stage,'div','lnegative'),strip=make(carrier,'div','lstrip'),track=make(strip,'div','ltrack')
+ const guide=make(strip,'div','lgate');guide.setAttribute('aria-hidden','true')
+ const cells=[],last=ids.length-1
+ let x=at,pitch=1,aim=at,drag=null,motion=0,paintId=0,panEnd,panX=null,wheelUntil=0,swallow=false
+ let prevCell=-1,lit=[]
+ function warm(i){
+   for(let j=Math.max(0,i-4);j<=Math.min(last,i+4);j++){
+     const img=cells[j].firstElementChild
+     if(img.loading==='lazy')img.loading='eager'
+   }
+ }
+ function select(i){
+   if(prevCell===i)return
+   const old=cells[prevCell],keyboard=old&&old===document.activeElement
+   if(old){old.setAttribute('aria-current','false');old.tabIndex=-1}
+   at=prevCell=i;pos=ids[i];warm(i)
+   cells[i].setAttribute('aria-current','true');cells[i].tabIndex=0
+   if(keyboard)cells[i].focus({preventScroll:true})
+   frameTitle(shots[pos],last?'拖动或滚动选片 · 点击中间照片放大':'点击照片放大')
+ }
+ ids.forEach((id,i)=>{
+   let o=shots[id]
+   let c=button(track,'',()=>{if(i===at)open('detail',id);else glide(i)},'lslot')
+   c.setAttribute('aria-label','第 '+(i+1)+' 张 · '+title(o,id))
+   c.setAttribute('aria-current','false');c.tabIndex=-1
+   let m=make(c,'img');m.alt=o.title;m.draggable=false;m.decoding='async'
+   if(i===at)m.fetchPriority='high'
+   if(Math.abs(at-i)>4)m.loading='lazy'
+   m.src=o.src
+   make(c,'span','',num(i+1)+' A　▸　JIN 400')
+   cells.push(c)
+ })
+ // Units are frame pitches, independent of window width and display refresh rate.
+ function paint(){
+   paintId=0
+   track.style.transform='translate3d('+(-x*pitch)+'px,0,0)'
+   const i=limit(Math.round(x),0,last)
+   select(i)
+   const nextLit=[]
+   for(let j=Math.max(0,i-1);j<=Math.min(last,i+1);j++){
+     const u=1-Math.min(1,Math.abs(j-x)),light=u*u*(3-2*u)
+     cells[j].style.opacity=(.57+.43*light).toFixed(3)
+     nextLit.push(j)
+   }
+   for(let j of lit)if(!nextLit.includes(j))cells[j].style.opacity=''
+   lit=nextLit
+   guide.style.opacity=(.29+.71*Math.max(0,1-Math.abs(x-i)*2)).toFixed(3)
+ }
+ function schedule(){if(!paintId)paintId=requestAnimationFrame(paint)}
+ function halt(){
+   cancelAnimationFrame(motion);motion=0
+   cancelAnimationFrame(paintId);paintId=0
+   clearTimeout(panEnd);panX=null
+   strip.classList.remove('lmoving')
+ }
+ function release(){
+   const id=drag?.id;drag=null
+   if(id!=null&&strip.hasPointerCapture(id))strip.releasePointerCapture(id)
+   strip.classList.remove('ldrag')
+ }
+ function glide(to,velocity=0){
+   halt();release()
+   aim=limit(to,0,last);warm(aim)
+   const offset=x-aim
+   if(reduced()||Math.abs(offset)<.0008||Math.abs(offset)>4.5){
+     x=aim;paint();return
+   }
+   // A critically damped spring with a continuous, bounded release velocity.
+   // No overshoot past the chosen frame, even after a short, fast flick.
+   const k=19, speed=Math.sign(-offset)*limit(-Math.sign(offset)*velocity,0,k*Math.abs(offset))
+   const start=performance.now()
+   strip.classList.add('lmoving')
+   const tick=()=>{
+     const t=(performance.now()-start)/1000
+     x=aim+(offset+(speed+k*offset)*t)*Math.exp(-k*t)
+     if(Math.abs(x-aim)*pitch<.32||t>.68){
+       x=aim;motion=0;strip.classList.remove('lmoving')
+     }else motion=requestAnimationFrame(tick)
+     paint()
+   }
+   motion=requestAnimationFrame(tick)
+ }
+ function measure(){
+   const w=cells[0].getBoundingClientRect().width
+   if(!w)return
+   const step=w+parseFloat(getComputedStyle(track).columnGap)
+   if(Math.abs(pitch-step)<.001)return
+   const target=motion?aim:limit(Math.round(x),0,last)
+   halt();release();pitch=step;x=aim=target;paint()
+ }
+ function resist(raw){
+   const edge=limit(raw,0,last),d=raw-edge
+   return edge+(reduced()?0:d*.45/(1+Math.abs(d)*2.4))
+ }
+ function record(e){
+   const t=e.timeStamp,history=drag.history
+   if(history.length&&t<history[history.length-1][0])return
+   history.push([t,e.clientX])
+   while(history.length>2&&history[1][0]<t-88)history.shift()
+ }
+ function update(e){
+   const dx=e.clientX-drag.down
+   if(!drag.moved&&Math.abs(dx)<(e.pointerType==='touch'?7:4))return
+   if(!drag.moved){
+     drag.moved=true;carrier.style.animation="none"
+     if(e.buttons&&!strip.hasPointerCapture(e.pointerId)){try{strip.setPointerCapture(e.pointerId)}catch(_){}}
+     strip.classList.add('ldrag')
+   }
+   x=resist(drag.origin-dx/pitch)
+   record(e);paint()
+ }
+ function finish(e,cancel=false){
+   if(!drag||e&&e.pointerId!==drag.id)return
+   if(!cancel)update(e)
+   const d=drag
+   if(d.moved||d.brake)swallow=true
+   let speed=0
+   if(!cancel&&d.moved&&!reduced()){
+     const h=d.history,[t0,x0]=h[0],[t1,x1]=h[h.length-1]
+     const elapsed=t1-t0,dist=x0-x1
+     if(elapsed>=0&&elapsed<145&&Math.abs(dist)>3){
+       speed=limit(dist*1000/(pitch*Math.max(26,elapsed)),-13,13)
+     }
+   }
+   let projected=x+speed*.165
+   // A short intentional pull still advances one shot. Holding still releases momentum.
+   if(d.moved&&!cancel&&Math.abs(x-d.origin)>.25&&Math.abs(x-d.origin)<.5&&
+      Math.abs(d.origin-Math.round(d.origin))<.03&&Math.sign(x-d.origin)*speed>=-.3 && Math.abs(projected-d.origin)<.5)
+     projected=Math.round(d.origin)+Math.sign(x-d.origin)
+   glide(Math.round(projected),speed)
+ }
+ strip.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0||drag)return
+   swallow=false;wheelUntil=0
+   const brake=!!motion&&Math.abs(x-aim)>.04
+   halt()
+   if(!last)return
+   drag={id:e.pointerId,origin:x,down:e.clientX,history:[],moved:false,brake}
+   record(e)
+   // Keep ordinary button clicks intact until a drag has actually started.
+   if(e.pointerType==='mouse')e.preventDefault()
+ }
+ const move=e=>{if(drag?.id===e.pointerId)update(e)}
+ const up=e=>finish(e),cancel=e=>finish(e,true),blur=()=>finish(null,true)
+ window.addEventListener('pointermove',move,true)
+ window.addEventListener('pointerup',up,true)
+ window.addEventListener('pointercancel',cancel,true)
+ window.addEventListener('blur',blur)
+ strip.onlostpointercapture=e=>{if(e.target===strip)cancel(e)}
+ strip.addEventListener('click',e=>{
+   if(swallow&&e.detail){swallow=false;e.preventDefault();e.stopImmediatePropagation()}
+ },true)
+ moveBy=d=>{
+   if(!last)return
+   const i=motion?aim:at
+   glide((i+d+ids.length)%ids.length)
+ }
+ stage.onwheel=e=>{
+   if(e.ctrlKey||e.metaKey)return
+   e.preventDefault()
+   if(drag||!last)return
+   const dx=e.deltaX,dy=e.deltaY
+   if(Math.abs(dx)>Math.abs(dy)){
+     const old=panX??x;halt()
+     panX=limit(old+dx*(e.deltaMode===1?18:e.deltaMode===2?pitch:1)/pitch,-1,last+1)
+     x=resist(panX);schedule()
+     panEnd=setTimeout(()=>glide(Math.round(x)),95)
+   }else if(Math.abs(dy)>=1&&performance.now()>=wheelUntil){
+     wheelUntil=performance.now()+205
+     glide((motion?aim:at)+Math.sign(dy))
+   }
+ }
+ runAction=()=>open('detail')
+ tool('查看大图',runAction,'lbright')
+ measure();afterResize=measure
+ const ro=window.ResizeObserver&&new ResizeObserver(measure)
+ ro?.observe(cells[0])
+ cleanup.push(()=>{
+   stage.onwheel=null;halt();release();ro?.disconnect()
+   window.removeEventListener('pointermove',move,true)
+   window.removeEventListener('pointerup',up,true)
+   window.removeEventListener('pointercancel',cancel,true)
+   window.removeEventListener('blur',blur)
+ })
+}
+function clock(ms,step,finish){
+ let id,start=performance.now(),done=false
+ const tick=t=>{
+  if(done)return
+  let f=limit((t-start)/ms,0,1)
+  step(f)
+  if(f>=1){done=true;finish()}else id=requestAnimationFrame(tick)
+ }
+ cleanup.push(()=>{done=true;cancelAnimationFrame(id)})
+ tick(start)
+ return ()=>{if(!done)tick(start+ms+1)}
+}
+function markers(label){
+ let corner=make(stage,'div','lcorner',label),timer=make(stage,'div','ltimer'),bar=make(make(stage,'div','lprogress'),'i')
+ return {corner,timer,bar}
+}
+function exposure(o){
+ const {corner,timer,bar}=markers('01　/　曝光')
+ const lamp=make(stage,'div','llamp'),beam=make(stage,'div','lbeam'),holder=make(stage,'div','leasel'),paper=make(holder,'div','lpap'),img=load(paper,o)
+ const gen=generation
+ sizeBox(paper,img,holder,.98,22)
+ frameTitle(o,'曝光后，相纸将自动进入显影盘')
+ const bypass=tool('跳过动画',()=>{fast=true;skip?.()})
+ let fast=reduced(),skip,started=false
+ runAction=()=>bypass.click()
+ const launch=()=>{
+  if(started||gen!==generation||!img.naturalWidth)return
+  started=true
+  let ms=[1150,1650,2200][ink+1]
+  skip=clock(fast?1:ms,f=>{
+    timer.textContent=((1-f)*ms/1000).toFixed(1)+' s'
+    bar.style.transform='scaleX('+(f*.35)+')'
+    beam.style.opacity=.7*Math.min(f*8,1,Math.max(0,(.93-f)*12))
+    img.style.opacity=.9*Math.min(1,Math.max(0,(.97-f)*8))
+    lamp.style.opacity=f>.91?.4:1
+  },()=>{
+    if(gen!==generation)return
+    dispose()
+    stage.replaceChildren();tools.replaceChildren()
+    stage.dataset.screen='bath'
+    develop(o,fast)
+    if(!root.contains(document.activeElement))close.focus({preventScroll:true})
+  })
+ }
+ img.addEventListener('load',launch,{once:true})
+ img.onerror=()=>{if(gen===generation){bypass.textContent='返回胶片';bypass.onclick=()=>open('film');message('照片无法读取')}}
+ if(img.complete)launch()
+}
+function develop(o,fast){
+ const {corner,timer,bar}=markers('02　/　显影')
+ const pan=make(stage,'div','lpan'),paper=make(pan,'div','lsheet'),canvas=make(paper,'canvas'),water=make(pan,'div','lwater')
+ let img=new Image(),gen=generation,skip,done=false
+ let finish=tool('跳过动画',()=>skip?.())
+ finish.disabled=true
+ runAction=()=>finish.click()
+ frameTitle(o,'显影中 · 移动指针轻晃药盘')
+ sizeBox(paper,img,pan,.90,26)
+ pan.onpointermove=e=>{
+  if(done||reduced())return
+  let b=pan.getBoundingClientRect()
+  paper.style.transform='perspective(900px) rotateX('+((.5-(e.clientY-b.top)/b.height)*9)+'deg) rotateY('+(((e.clientX-b.left)/b.width-.5)*10)+'deg) rotate(-1deg)'
+ }
+ pan.onpointerleave=()=>paper.style.transform=''
+ img.onerror=()=>{if(gen===generation)message('照片无法读取')}
+ img.onload=()=>{
+  if(gen!==generation)return
+  let ratio=Math.min(1,1200/Math.max(img.naturalWidth,img.naturalHeight))
+  const w=canvas.width=Math.max(1,Math.round(img.naturalWidth*ratio)),h=canvas.height=Math.max(1,Math.round(img.naturalHeight*ratio))
+  const c=canvas.getContext('2d',{willReadFrequently:true})
+  c.drawImage(img,0,0,w,h)
+  let buf,gray,delays
+  try{
+   buf=c.getImageData(0,0,w,h);gray=new Uint8ClampedArray(w*h);delays=new Uint8Array(w*h)
+   let a=buf.data
+   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+    let k=i+j*w,b=k*4
+    let lum=.24*a[b]+.68*a[b+1]+.08*a[b+2]
+    gray[k]=Math.pow(lum/255,[.66,1,1.52][ink+1])*246+5
+    delays[k]=Math.max(0,65+lum*.35+35*(j/h-.5)+13*Math.sin(j*.021+i*.004)+6*Math.sin(i*.041+j*.023)+10*Math.random())
+   }
+  }catch(_){buf=null;canvas.style.filter='grayscale(1) brightness('+[1.32,1,.77][ink+1]+')'}
+  c.clearRect(0,0,w,h)
+  finish.disabled=false
+  let last=-1
+  skip=clock(fast?1:3250,f=>{
+   timer.textContent=Math.round(f*100)+' %'
+   bar.style.transform='scaleX('+(.35+f*.65)+')'
+   if(f-last<.011&&f!==1)return
+   last=f
+   if(!buf){c.drawImage(img,0,0,w,h);canvas.style.opacity=f;return}
+   let a=buf.data,t=f*390
+   for(let k=0,b=0;k<gray.length;k++,b+=4){
+    let v=Math.min(1,Math.max(0,(t-delays[k])*.0055));v=v*v*(3-2*v)
+    let g=250-(250-gray[k])*v
+    a[b]=g;a[b+1]=g-6+5*v;a[b+2]=g-17+13*v;a[b+3]=255
+   }
+   c.putImageData(buf,0,0)
+  },()=>{
+    done=true;pan.classList.add('done');paper.style.transform='rotate(0deg)';corner.textContent='03　/　印相完成'
+    frameTitle(o,'暗房模拟 · 原作色彩保持不变')
+    timer.textContent='100 %'
+    finish.textContent='查看原作';finish.onclick=()=>open('detail');finish.classList.add('lbright')
+    const choose=make(tools,'select');choose.setAttribute('aria-label','选择重印浓度')
+    for(let [j,grade] of ['浅印','标准','深印'].entries()){
+      let opt=make(choose,'option','',grade)
+      opt.value=j-1;opt.selected=ink===j-1
+    }
+    tool('重新冲印',()=>{ink=Number(choose.value);render()})
+  })
+ }
+ img.src=o.src
+}
+let swipe=null,suppress=0
+stage.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||mode!=='detail'||e.target.closest('.lzoom,button,select')){swipe=null;return}
+ swipe=[e.clientX,e.clientY,e.pointerId]
+})
+stage.addEventListener('pointerup',e=>{
+ if(!swipe||swipe[2]!==e.pointerId)return
+ let dx=e.clientX-swipe[0],dy=e.clientY-swipe[1];swipe=null
+ if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)*1.16){suppress=performance.now()+330;go(dx<0?1:-1)}
+})
+stage.addEventListener('pointercancel',()=>swipe=null)
+stage.addEventListener('click',e=>{if(performance.now()<suppress)e.stopImmediatePropagation()},true)
+window.addEventListener('keydown',e=>{
+ if(!ready)return
+ if(e.key==='Escape'){
+  if(e.target.tagName==='SELECT')return
+  e.preventDefault();e.stopImmediatePropagation();if(mode==='detail')open('film');else end();return
+ }
+ if(e.key==='Tab'||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.target.matches('input,select,textarea'))return
+ e.stopImmediatePropagation()
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}
+ if((e.key===' '||e.key==='Enter'&&e.target===root)&&runAction&&(!e.target.matches('button')||e.target===close)){e.preventDefault();runAction()}
+},true)
+window.addEventListener('resize',()=>{if(ready)afterResize?.()})
+window.jinLab={open,close:end,get active(){return ready},refresh:(v={})=>{
+ if(!ready)return
+ if(Number.isInteger(v.pos))pos=v.pos
+ render()
+}}
+get('showLab').onclick=()=>{let p=Number.parseInt(get('page').textContent,10);open('film',Number.isFinite(p)?p-1:0)}
+})()
+
 </script></html>
